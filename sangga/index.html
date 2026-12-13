@@ -90,6 +90,13 @@ details{margin-top:14px;background:#fff;border-radius:14px}summary{padding:15px 
 .bar{display:grid;grid-template-columns:52px 1fr;align-items:center;padding:12px 0}.bar+.bar{border-top:1px solid var(--line)}.bar>strong{font-size:18px}
 .bar p{display:flex;align-items:center;gap:8px;height:28px;font-size:16px;white-space:nowrap}.bar i{height:18px;border-radius:0 4px 4px 0;background:#d1a146}.bar .av i{background:#b9bdc8}.bar .av,.bar span{color:var(--mute)}.bar span{font-size:14px}
 .ck{background:#fff;border-radius:18px;padding:6px 22px}.ck div{padding:18px 0}.ck div+div{border-top:1px solid var(--line)}.ck strong{font-size:19px}.ck p{color:#444b5d;margin-top:4px}
+.more{margin-top:16px}.more a{color:var(--gold);font-size:16.5px;text-underline-offset:4px}
+.own{margin-top:8px}.own div:last-child{flex:1.9}.own div:last-child strong{font-size:24px;font-weight:800;color:var(--gold);line-height:1.25}
+.docs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 8px}.docs button{display:block;text-align:center}.docs img{display:block;width:100%;height:auto;aspect-ratio:400/277;object-fit:cover;border-radius:8px;border:1px solid #d6d0c2;background:#fff}.docs span{display:block;font-size:14.5px;font-weight:700;margin-top:5px;line-height:1.3;letter-spacing:-.05em}
+.vw{position:fixed;inset:0;z-index:20;background:#0d1526;color:#fff;display:flex;flex-direction:column}.vt{display:flex;align-items:center;justify-content:space-between;padding:calc(8px + env(safe-area-inset-top)) 8px 8px 18px;font-size:17px}.vt b{color:var(--gold)}
+.vw button{min-height:52px;font-weight:700;font-size:17px;border-radius:12px;padding:0 18px;background:var(--navy2)}.vw button:disabled{opacity:.35}
+.vs{flex:1;min-height:0;overflow:auto;display:flex;overscroll-behavior:contain}.vs img{margin:auto;width:100%;max-height:100%;object-fit:contain;flex:none;cursor:zoom-in;background:#0d1526}.vs.z img{max-height:none;cursor:zoom-out}
+.vb{display:flex;gap:8px;padding:8px 12px calc(10px + env(safe-area-inset-bottom))}.vb button{flex:1}.vb #vz{flex:1.4;background:var(--gold);color:var(--navy);font-weight:800}
 .cta{background:var(--navy);color:#fff;padding:46px 0 44px;margin-top:52px;text-align:center}.cta p{color:#d3d9e6;margin-top:12px}
 .cta .pick{margin-top:22px}.cta .pick a{flex:1 1 0;min-height:64px;border-radius:16px 16px 4px 16px;background:var(--gold);color:var(--navy);font-size:25px;font-weight:800;display:grid;place-items:center;text-decoration:none}
 .me{display:flex;align-items:center;gap:16px;text-align:left;margin-top:34px}.me img{width:84px;height:84px;border-radius:50%;background:var(--navy2);flex:none}.me strong{font-size:21px;display:block;line-height:1.35}.me span{font-size:15px;color:#c3cadb}.me a{display:block;color:var(--gold);font-size:22px;font-weight:800;text-decoration:none}
@@ -110,12 +117,12 @@ footer .n{padding-bottom:26px}
 <li><a href="#s1"><b>1</b><div><strong>6층 네 칸 조건</strong><span>12월 계약분에만 드리는 할인과 월세 지원</span></div></a></li>
 <li><a href="#s2"><b>2</b><div><strong>호실별 계산표</strong><span>내 돈이 얼마 들고, 매달 얼마가 남는지</span></div></a></li>
 <li><a href="#s3"><b>3</b><div><strong>북위례 여섯 건물 업종표</strong><span>12월 12일에 안내판을 보고 직접 센 업종</span></div></a></li>
-</ol></div></header>
+</ol><p class="more"><a href="#s5">참고용 공식 자료 15쪽도 같이 넣었습니다</a></p></div></header>
 
 <main class="w">
 <section id="s1"><span class="no">1</span><h2>6층 네 칸 조건</h2>
 <p class="sub"><b>12월 계약분까지</b>입니다. 한 칸만 계약하셔도 똑같이 적용됩니다.</p>
-<div class="two"><div><strong>약 10% 할인</strong><p id="disc"></p></div><div><strong>2년 월세 지원</strong><p>예상 월세만큼 시행사가 매달 드립니다. 임차인이 오기 전에도 나옵니다.</p></div></div>
+<div class="two"><div><strong>약 10% 할인</strong><p id="disc"></p></div><div><strong>2년 월세 지원</strong><p>예상 월세만큼 시행사가 매달 드립니다. 임차인이 오기 전에도, 직접 운영하셔도 나옵니다.</p></div></div>
 <h3>6층에 남은 네 칸</h3>
 <div class="flr" id="flr"></div>
 <div class="rooms" id="rooms"></div>
@@ -132,7 +139,10 @@ footer .n{padding-bottom:26px}
 <details><summary>네 칸 한눈에 비교하기</summary><table class="cmp" id="cmp"></table></details>
 <h3>돈 내는 순서</h3>
 <div class="pay" id="pay"></div><p class="m" id="payt"></p>
-<div class="box"><p>먼저 잡아 두고 싶으시면 신청금 1,000만&nbsp;원으로 <b>3일 동안 호실을 잡아 드립니다.</b> 계약하시면 계약금에 들어가고, 안 하시면 전액 돌려 드립니다. 돌려 드리는 데 2주쯤 걸립니다.</p></div>
+<h3>직접 운영하셔도 돈을 받습니다</h3>
+<div class="box a"><p id="o1"></p></div>
+<div class="pay own" id="own"></div>
+<p class="m" id="o3"></p>
 <h3>임차인이 아직 없을 때는요</h3>
 <div class="box a"><strong>1~2년차</strong><p id="v1"></p></div>
 <div class="box r"><strong>3년차부터</strong><p id="v3"></p></div>
@@ -150,6 +160,12 @@ footer .n{padding-bottom:26px}
 <p class="n">막대는 골목 둘레 700m를 네이버 지도로 센 숫자입니다. 전국 평균은 건강보험 통계로 2만 명이 사는 동네에 맞춰 계산했습니다. 약국은 여섯 건물 안에 3곳, 둘레 700m까지 넓히면 4곳입니다. 음악, 미술, 태권도, 발레, 줄넘기도 학원으로 셌고, 안내판에 없는 가게는 빠졌습니다. 송원프라자는 새로 짓는 건물이라 넣지 않았습니다.</p>
 </section>
 
+<section id="s5"><h2>참고용 공식 자료</h2>
+<p class="sub">송원프라자 공식 자료 15쪽입니다. 누르시면 크게 보입니다.</p>
+<div class="docs" id="docs"></div>
+<p class="n">2026년 9월에 만든 자료라 지금과 다른 곳이 있습니다. 도면에 적힌 값은 <b>할인하기 전 정가</b>이고, 수익률도 대출 55%로 따로 계산한 숫자입니다. 준공은 2027년 1월 초 예정입니다. 지금 조건은 <a href="#s2">위 계산표</a>를 봐 주세요.</p>
+</section>
+
 <section id="s4"><h2>결정하시기 전에 보세요</h2><p class="sub">불리한 것도 같이 적었습니다.</p>
 <div class="ck">
 <div><strong>앞으로 4년은 지금 주민이 손님입니다</strong><p>호반써밋 에디션 위례 576실은 2031년 2월 입주 예정입니다. 그때까지는 지금 사시는 약 8천 세대를 보고 가야 합니다.</p></div>
@@ -165,6 +181,11 @@ footer .n{padding-bottom:26px}
 <p>상담비와 분양 수수료는 없습니다.</p></div></div>
 <footer class="w"><p class="n">2026년 12월 13일 기준 자료입니다. 조건은 시행사 사정에 따라 바뀔 수 있고, 마지막 조건은 분양계약서를 따릅니다. 준공과 입주 일정은 예정이며, 임대와 수익, 값이 오르는 것을 보장하지 않습니다.<br><b style="color:var(--red)">문자 주신 분께만 드리는 상담 자료입니다. 다른 곳에 올리지 말아 주세요.</b></p></footer>
 <nav class="dock" aria-label="연락하기"><div class="w"><a href="tel:01025089369">전화하기</a><a id="ds" href="#">문자로 물어보기</a></div></nav>
+
+<div class="vw" id="vw" role="dialog" aria-modal="true" aria-label="공식 자료 크게 보기" hidden>
+<div class="vt"><p id="vn"></p><button type="button" id="vx">닫기</button></div>
+<div class="vs" id="vs"><img id="vi" alt=""></div>
+<div class="vb"><button type="button" id="vp">이전</button><button type="button" id="vz">더 크게</button><button type="button" id="vq">다음</button></div></div>
 
 <script>
 const D={"방": [{"호": "605", "평": 13.36, "정가": 37960, "값": 34200, "보증금": 2000, "월세": 134.2}, {"호": "606", "평": 18.65, "정가": 53000, "값": 47700, "보증금": 3000, "월세": 186.3}, {"호": "607", "평": 16.98, "정가": 48250, "값": 43500, "보증금": 3000, "월세": 168.8}, {"호": "608", "평": 15.03, "정가": 42710, "값": 38500, "보증금": 3000, "월세": 147.9}], "건물": [{"이름": "가하프라자", "층": [[7, "필라테스 2곳, 워터룸"], [6, "스크린골프"], [5, "영어, 필라테스, 수학, 통신사, 레고"], [4, "헬스, 수학, 요가, 영어"], [3, "음악, 메이크업, 점핑 운동, 치과, 유아 학습, 수학"], [2, "미용실, 건설 사무실, 수학"], [1, "슈퍼마켓, 부동산, 꽃집, 미용실"]]}, {"이름": "경서타워 1차", "층": [[7, "문해력, 필라테스, 수학, 미술, 음악"], [6, "영어 2곳, 심리상담, 수학, 독서, 줄넘기"], [5, "음악, 미술, 종합학원, 바둑, 영수학원"], [4, "소아과, 한의원, 스터디카페, 독서, 영어"], [3, "피부과, 치과"], [2, "필라테스, 영어, 미용실, 영수학원, PT"], [1, "카페, 정육점, 반찬"]]}, {"이름": "경서타워 2차", "층": [[7, "스크린골프, PT"], [6, "수학, 스터디카페, 음악, 영어, 교습소"], [5, "음악, 미술, 수학 2곳, 태권도, 종합학원"], [4, "독서 2곳, 미술, 국어, 영어"], [3, "소아과, 치과, 정신과, 어린이서점"], [2, "피부과, 수학, 건설 사무실"], [1, "약국, 공방, 반찬"]]}, {"이름": "DH타워", "층": [[7, "태권도"], [6, "음악, 영어, 논술"], [5, "스터디카페, 영어"], [4, "수학, 교습소, 케어센터"], [3, "수학, 영어"], [2, "동물병원, 영어"], [1, "통신 매장"]]}, {"이름": "메디프라자", "층": [[7, "작은도서관, 교회, 수학, 영어"], [6, "태권도, 음악, 미술, 영어"], [5, "치과, 필라테스"], [4, "이비인후과, 네일, 음악, 서예, 수학, 미술, 교회"], [3, "내과"], [2, "정형외과, 논술"], [1, "약국, 빵집, 편의점, 안경점, 카페, 부동산, 치킨집"]]}, {"이름": "서미프라자", "층": [[5, "골프연습장"], [4, "내과 검진센터, 언어발달, 발레"], [3, "스터디카페, 한의원, 수학, 영어"], [2, "미용실, 카페, 합기도"], [1, "약국, 아이스크림, 미용실"]]}], "표": [{"이름": "학원·교습소", "수": [8, 18, 16, 10, 11, 4]}, {"이름": "의원", "수": [0, 2, 3, 0, 3, 1]}, {"이름": "치과", "수": [1, 1, 1, 0, 1, 0]}, {"이름": "한의원", "수": [0, 1, 0, 0, 0, 1]}, {"이름": "약국", "수": [0, 0, 1, 0, 1, 1]}, {"이름": "필라테스<br>헬스·골프", "수": [7, 3, 2, 0, 1, 1]}, {"이름": "미용실·네일", "수": [3, 1, 0, 0, 1, 2]}, {"이름": "스터디카페", "수": [0, 1, 1, 1, 0, 1]}]};
@@ -191,6 +212,9 @@ function draw(){const c=calc(U,L),row=(a,b,k="")=>`<tr class="${k}"><th>${a}</th
  const z=이름(U)+"라면", y=U==="모두"?"네 칸은":U+"호는";
  $("v1").innerHTML=(L?`지원금으로 이자를 내고도 ${z} 매달 <b>${won(c.m3)}&nbsp;원</b>이 남습니다.`:`${z} 지원금 <b>${won(c.w)}&nbsp;원</b>이 매달 들어옵니다.`)+` 보증금이 아직 없으니 내 돈은 ${won(c.내돈+c.보증금)}&nbsp;원이 들어갑니다.`;
  $("v3").innerHTML="지원이 끝납니다. 그때 임차인이 없으면 "+(L?`${y} 매달 이자 <b>${won(c.이자)}&nbsp;원</b>과 관리비를 직접 내셔야 합니다.`:"관리비를 직접 내셔야 합니다.");
+ $("o1").innerHTML=`분양받아 내 가게나 학원을 하셔도 <b>2년 지원은 똑같이 나옵니다.</b> `+(L?`지원금으로 이자를 내고도 ${z} <b>매달 ${won(c.m3)}&nbsp;원을 받으면서</b> 운영하실 수 있습니다.`:`대출이 없으면 이자도 없어서 ${z} <b>매달 ${won(c.w)}&nbsp;원을 받으면서</b> 운영하실 수 있습니다.`);
+ $("own").innerHTML=`<div><span>매달 지원금</span><strong>${won(c.w)}</strong></div><div><span>대출 이자</span><strong>${L?"−"+won(c.이자):"없음"}</strong></div><div><span>2년 동안 매달 받는 돈</span><strong>${won(c.m3)}</strong></div>`;
+ $("o3").innerHTML=(L?`3년차부터는 지원이 끝나고 이자 <b>${won(c.이자)}&nbsp;원</b>만 내시면 됩니다.`:"3년차부터는 지원이 끝나지만, 이자도 월세도 없습니다.")+` 같은 자리를 빌려 쓰면 월세가 ${won(c.w)}&nbsp;원쯤입니다. 직접 쓰실 때는 받을 보증금이 없어서 내 돈은 ${won(c.내돈+c.보증금)}&nbsp;원이 들어가고, 관리비는 따로 내셔야 합니다.`;
  $("cmp").innerHTML="<tr><th></th><th>할인한 값</th><th>내 돈</th><th>1~2년차</th><th>3년차~</th></tr>"+D.방.map(r=>{const x=calc(r.호,L);return `<tr class="${r.호===U?"h":""}"><th>${r.호}호</th><td>${won(x.값)}</td><td>${won(x.내돈)}</td><td><b>${x.p1.toFixed(1)}%</b>${won(x.m1)}</td><td><b>${x.p3.toFixed(1)}%</b>${won(x.m3)}</td></tr>`}).join("");
  $("ds").href=sms(`송원프라자 ${이름(U)} 문의드립니다`)}
 function go(u){U=u;draw();$("s2").scrollIntoView()}
@@ -206,6 +230,18 @@ $("hak").textContent=D.표[0].수.reduce((a,b)=>a+b)+"곳";
 $("mx").innerHTML=`<thead><tr><th></th>${D.건물.map((_,i)=>`<td><b>${i+1}</b></td>`).join("")}<td class="sum">합계</td></tr></thead><tbody>`+D.표.map(r=>`<tr><th>${r.이름}</th>${r.수.map(v=>v?`<td style="background:rgba(217,176,92,${(.12+.72*v/18).toFixed(2)})">${v}</td>`:'<td class="z">·</td>').join("")}<td class="sum">${r.수.reduce((a,b)=>a+b)}</td></tr>`).join("")+"</tbody>";
 $("bars").innerHTML=[["약국",4,10],["의원",9,15],["치과",4,8]].map(([n,a,b])=>`<div class="bar"><strong>${n}</strong><div><p><i style="width:${a/15*58}%"></i><b>${a}곳</b><span>이 골목</span></p><p class="av"><i style="width:${b/15*58}%"></i><b>${b}곳</b><span>전국 평균</span></p></div></div>`).join("");
 D.방.forEach(r=>$("ps").insertAdjacentHTML("beforeend",`<a href="${sms("송원프라자 "+r.호+"호 문의드립니다")}" aria-label="${r.호}호 문자 보내기">${r.호}</a>`));
+const 쪽이름=["표지","위치도","건축개요","현장 하늘 사진","위례성심병원","복합체육센터","학생 수요","주변 상가","1층 도면","2층 도면","3층 도면","4층 도면","5층 도면","6층 도면","7층 도면"];
+const 파일=(i,s="")=>`doc${String(i+1).padStart(2,"0")}${s}.jpg`,열림=()=>!$("vw").hidden;let V=0,Z=false,X=null,앞=null;
+function 크기(){const s=$("vs"),w=s.clientWidth;$("vi").style.width=Z?Math.max(w*1.6,Math.min(w*3,1200))+"px":"";s.classList.toggle("z",Z);$("vz").textContent=Z?"작게":"더 크게";if(Z){s.scrollLeft=0;s.scrollTop=0}}
+function 보기(i){V=i;Z=false;크기();$("vi").src=파일(i);$("vi").alt="공식 자료 "+쪽이름[i];$("vn").innerHTML=`<b>${i+1}</b> / 15 ${쪽이름[i]}`;$("vp").disabled=!i;$("vq").disabled=i===14;if(i<14)new Image().src=파일(i+1)}
+function 열기(i){앞=document.activeElement;$("vw").hidden=false;document.body.style.overflow="hidden";보기(i);history.pushState({doc:1},"");$("vx").focus()}
+function 닫기(){if(!열림())return;$("vw").hidden=true;document.body.style.overflow="";앞&&앞.focus({preventScroll:true})}
+쪽이름.forEach((n,i)=>{const b=document.createElement("button");b.type="button";b.innerHTML=`<img src="${파일(i,"s")}" alt="" loading="lazy" width="400" height="277"><span>${n}</span>`;b.setAttribute("aria-label",`공식 자료 ${i+1}쪽 ${n} 크게 보기`);b.onclick=()=>열기(i);$("docs").append(b)});
+$("vx").onclick=()=>history.back();addEventListener("popstate",닫기);addEventListener("resize",()=>열림()&&크기());
+$("vp").onclick=()=>V&&보기(V-1);$("vq").onclick=()=>V<14&&보기(V+1);$("vz").onclick=$("vi").onclick=()=>{Z=!Z;크기()};
+addEventListener("keydown",e=>{if(!열림())return;if(e.key==="Escape")history.back();if(e.key==="ArrowLeft")$("vp").click();if(e.key==="ArrowRight")$("vq").click()});
+$("vs").addEventListener("touchstart",e=>{X=e.touches.length===1&&!Z&&(!window.visualViewport||visualViewport.scale<1.05)?e.touches[0].clientX:null},{passive:true});
+$("vs").addEventListener("touchend",e=>{if(X===null)return;const d=e.changedTouches[0].clientX-X;X=null;if(Math.abs(d)>50)$(d<0?"vq":"vp").click()});
 if(Date.now()>=Date.parse("2027-01-01T00:00:00+09:00"))$("late").hidden=false;
 draw();bld();
 </script>
