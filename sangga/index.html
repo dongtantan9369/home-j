@@ -338,7 +338,7 @@ draw();bld();
       '<form class="sk-f" novalidate>'+
       (opts.length?'<div class="sk-ops" role="group" aria-label="관심 고르기">'+opts.map(function(o){return '<button type="button" class="sk-op" aria-pressed="false">'+esc(o)+'</button>'}).join("")+'</div>':'')+
       '<input type="tel" inputmode="numeric" autocomplete="tel" placeholder="휴대폰 번호" aria-label="휴대폰 번호">'+
-      '<input type="text" autocomplete="name" maxlength="20" placeholder="성함 (안 적으셔도 돼요)" aria-label="성함">'+
+      '<input type="text" autocomplete="name" maxlength="20" placeholder="성함" aria-label="성함">'+
       '<label class="sk-agree"><input type="checkbox"><span>개인정보 수집·이용에 동의합니다 (필수) <button type="button" class="sk-mb">자세히</button></span></label>'+
       '<p class="sk-more" hidden>받는 것: 휴대폰 번호, 성함(선택)<br>쓰는 곳: 분양·매물 소식 문자 안내<br>보관: 1년. "그만"이라고 문자 주시면 바로 지웁니다.<br>받는 사람: 담백한 부동산 조우석 팀장 (010-2508-9369)</p>'+
       '<button class="sk-btn" type="submit">소식 먼저 받기</button><p class="sk-err" role="alert"></p></form>'+
