@@ -141,6 +141,12 @@ footer dd{color:rgba(244,239,228,.72)}
 footer p{margin-bottom:8px}
 footer hr{border:0;border-top:1px solid var(--line);margin:18px 0}
 
+.wait{background:var(--bg2);padding:56px 0 0;text-align:center}
+.wn{margin-top:12px;display:flex;flex-direction:column;align-items:center}
+.wn span{font-size:15.5px;color:var(--sub)}
+.wn b{font-family:var(--num);font-size:78px;font-weight:500;line-height:1.1}
+.wn b i{font-style:normal}
+.wn small{font-size:16px;color:var(--gold2);margin-top:-4px}
 /* 아래 단추 */
 .dock{position:fixed;left:0;right:0;bottom:0;z-index:900;background:rgba(8,12,22,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:9px 10px calc(9px + env(safe-area-inset-bottom))}
 .dock .w{display:flex;gap:8px;padding:0}
@@ -251,11 +257,13 @@ footer hr{border:0;border-top:1px solid var(--line);margin:18px 0}
     <div><dt>상가 분양 일정</dt><dd>미정</dd></div>
     <div><dt>분양가</dt><dd>미정</dd></div>
     <div><dt>도면과 호실</dt><dd>계획 단계 (바뀔 수 있음)</dd></div>
+    <div><dt>소식 기다리는 분</dt><dd class="y"><i class="cnt" style="font-style:normal">104</i>명</dd></div>
     <div><dt>정해지면</dt><dd class="y">문자로 제일 먼저</dd></div>
   </dl>
 </div></section>
 </main>
 
+<div class="wait" id="wait"><div class="w"><p class="eye">WAITING LIST</p><p class="wn"><span>반포124 상가 소식을 기다리는 분</span><b class="gold"><i class="cnt">104</i></b><small>명</small></p></div></div>
 <section class="sk" id="sosik" style="--sk-bg:#111a2c;--sk-acc:#cfae74;--sk-acc-ink:#16130c;border-top:1px solid rgba(207,174,116,.22)" data-page="반포124 페이지" data-key="124" data-label="반포단지" data-opts="단지내 상가,아파트 청약 소식,투자 상담" data-title="반포124 상가 소식, 먼저 받아 보세요" data-sub="분양 일정과 가격이 정해지는 날 문자로 제일 먼저 보내 드려요. 관심 있는 쪽을 눌러 주세요."></section>
 
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="층별 도면"><div class="sin">
@@ -401,5 +409,14 @@ $("pw").onclick=()=>$("pw").classList.toggle("z");
 
 <script>
 (function(){var f=document.querySelector("#sosik .sk-f");if(!f)return;var a=document.createElement("a");a.className="sk-alt";a.textContent="번호 남기기가 번거로우시면 문자로 \"124\"만 보내 주세요";a.href=/iPhone|iPad/.test(navigator.userAgent)?"sms:01025089369&body=124":"sms:01025089369?&body=124";f.parentNode.insertBefore(a,f.nextSibling.nextSibling);})();
+</script>
+<script>
+(function(){var U="https://docs.google.com/spreadsheets/d/e/2PACX-1vSzcYyk8R-90ZxMkTVgbXYHtku45s3g6Gu2cQozgNiLtXGn6UAxK63-tKvr7y7rlD0QVMvLp68udXTh/pub?gid=735124265&single=true&output=csv";
+var n=104,shown=104,els=document.querySelectorAll(".cnt");function put(v){els.forEach(function(e){e.textContent=v.toLocaleString("ko-KR")})}
+function roll(to){var from=shown,t0=null;function f(ts){if(!t0)t0=ts;var k=Math.min(1,(ts-t0)/1400);shown=Math.round(from+(to-from)*(1-Math.pow(1-k,3)));put(shown);if(k<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
+var mine=0;try{mine=localStorage.getItem("sk_\ubc18\ud3ec124 \ud398\uc774\uc9c0")?1:0}catch(e){}
+fetch(U,{cache:"no-store"}).then(function(r){return r.text()}).then(function(x){var v=parseInt(String(x).replace(/[^0-9]/g,""),10);if(v>=104&&v<100000){n=v;roll(n)}}).catch(function(){});
+document.addEventListener("submit",function(e){if(e.target.closest&&e.target.closest("#sosik")){setTimeout(function(){try{if(localStorage.getItem("sk_\ubc18\ud3ec124 \ud398\uc774\uc9c0")&&!mine){mine=1;n+=1;roll(n)}}catch(err){}},1500)}},true);
+})();
 </script>
 </body></html>
