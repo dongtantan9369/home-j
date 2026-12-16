@@ -4,9 +4,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>디에이치 반포124 단지내 상가 소식 먼저 받기 | 담백한 부동산</title>
 <meta name="robots" content="noindex,nofollow">
-<meta name="description" content="디에이치 반포124 단지내 상가, 분양 일정과 가격이 정해지면 문자로 먼저 알려 드립니다. 담당 예정 조우석 팀장.">
+<meta name="description" content="디에이치 반포124 단지내 상가 A-6·A-8·A-9 층별 도면과 계획. 분양 일정과 가격이 정해지면 문자로 먼저 알려 드립니다. 담당 예정 조우석 팀장.">
 <meta property="og:title" content="디에이치 반포124 상가, 가격 나오면 먼저 알려 드릴게요">
-<meta property="og:description" content="길 건너 옥상에서 직접 본 현장과 상권 이야기 · 담백한 부동산 조우석 팀장">
+<meta property="og:description" content="상가 세 동 층별 도면, 옥상에서 직접 본 현장과 상권 이야기 · 담백한 부동산 조우석 팀장">
 <meta property="og:image" content="https://home-j.com/banpo124/og.jpg">
 <meta property="og:url" content="https://home-j.com/banpo124/">
 <meta property="og:type" content="website">
@@ -64,6 +64,29 @@ h2{font-size:26px;line-height:1.38;font-weight:800;letter-spacing:-.015em;margin
 .tbl dt{font-weight:700}
 .tbl dd{color:var(--mute);text-align:right}
 .tbl .ok{color:var(--navy);font-weight:700}
+.blk{display:grid;gap:12px;margin:22px 0 6px}
+.bk{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
+.bk h3{font-size:19px;margin:0 0 2px;color:var(--navy)}
+.bk .s{font-size:14px;color:#8a6414;font-weight:700;margin-bottom:10px}
+.bk dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:15px}
+.bk dt{color:var(--mute)}
+.bk dd{font-weight:600}
+.gal{display:grid;grid-template-columns:1fr;gap:10px;margin:22px -22px 6px}
+.gal img{width:100%}
+.pv{margin:20px 0 0}
+.tabs{display:flex;gap:8px;margin-bottom:10px}
+.tabs button,.fl button{font:inherit;cursor:pointer;border-radius:999px;border:1.5px solid var(--navy);background:#fff;color:var(--navy);padding:9px 16px;font-size:15.5px;font-weight:700}
+.tabs button[aria-pressed=true],.fl button[aria-pressed=true]{background:var(--navy);color:#fff}
+.fl{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.fl button{border-width:1px;padding:7px 13px;font-size:14.5px;font-weight:600}
+.pimg{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.pimg img{width:100%;cursor:zoom-in}
+.pnote{font-size:13.5px;color:var(--mute);margin-top:8px}
+.zoom{position:fixed;inset:0;z-index:9000;background:#fff;overflow:auto;display:none}
+.zoom.on{display:block}
+.zoom img{width:220%;max-width:none}
+.zoom button{position:fixed;top:12px;right:12px;z-index:1;border:0;border-radius:999px;background:var(--navy);color:#fff;font:700 15px inherit;padding:10px 16px}
+@media (min-width:700px){.gal{margin:22px 0 6px;grid-template-columns:1fr 1fr}.gal img{border-radius:12px}.zoom img{width:140%}}
 footer{padding:36px 0 30px;font-size:13px;line-height:1.7;color:var(--mute);border-top:1px solid var(--line)}
 .dock{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(244,241,234,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:9px 0 calc(9px + env(safe-area-inset-bottom))}
 .dock .w{display:flex;gap:9px}
@@ -83,8 +106,8 @@ footer{padding:36px 0 30px;font-size:13px;line-height:1.7;color:var(--mute);bord
   <div class="w">
     <p class="eye">디에이치 반포124 단지내 상가</p>
     <h1>가격이 나오면<br>제일 먼저 알려 드릴게요</h1>
-    <p>상가 분양 일정과 가격은 아직 정해지지 않았어요.<br>정해지는 날, 문자로 먼저 보내 드립니다.</p>
-    <a class="go" href="#sosik">소식 먼저 받기</a>
+    <p>상가 세 동의 도면과 계획을 먼저 보시고,<br>분양 일정과 가격은 정해지는 날 문자로 받아 보세요.</p>
+    <a class="go" href="#plan">도면 먼저 보기</a> <a class="go" href="#sosik" style="background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.7)">소식 받기</a>
   </div>
 </header>
 
@@ -105,6 +128,38 @@ footer{padding:36px 0 30px;font-size:13px;line-height:1.7;color:var(--mute);bord
 </div></section>
 
 <section class="b" style="background:#fff"><div class="w">
+  <span class="no rv">상가 세 동</span>
+  <h2 class="rv">단지내 상가는<br>세 곳으로 나뉩니다</h2>
+  <p class="rv">신반포로를 따라 A-6, A-8, A-9 세 동이 들어설 계획이에요. 가장 큰 A-9는 반포초 쪽, A-6는 구반포역 바로 앞입니다.</p>
+  <figure class="ph rv"><img src="s_render.jpg" alt="신반포로에서 본 단지내 상가 A-6, A-8, A-9 조감도" loading="lazy"></figure>
+  <p class="cap">신반포로에서 본 상가 조감도 (조합 안내자료, 2026년 9월)</p>
+  <figure class="ph rv"><img src="s_site.jpg" alt="A-6, A-8, A-9 상가 위치 배치도" loading="lazy"></figure>
+  <p class="cap">세 동의 위치. 왼쪽 아래가 구반포역, 오른쪽이 반포초등학교입니다.</p>
+  <div class="blk">
+    <div class="bk rv"><h3>A-9</h3><p class="s">가장 큰 상가 · 반포초 쪽</p><dl><dt>규모</dt><dd>지하 4층 ~ 지상 5층</dd><dt>대지</dt><dd>12,889㎡ (연면적 약 72,500㎡)</dd><dt>용도</dt><dd>판매시설, 교육연구시설(학원)</dd><dt>주차</dt><dd>599대</dd></dl></div>
+    <div class="bk rv"><h3>A-6</h3><p class="s">구반포역 바로 앞</p><dl><dt>규모</dt><dd>지하 4층 ~ 지상 5층</dd><dt>대지</dt><dd>3,200㎡ (연면적 약 16,700㎡)</dd><dt>용도</dt><dd>근린생활, 판매, 업무, 교육연구</dd><dt>주차</dt><dd>114대</dd></dl></div>
+    <div class="bk rv"><h3>A-8</h3><p class="s">작은 동 · 두 상가 사이</p><dl><dt>규모</dt><dd>지하 1층 ~ 지상 3층</dd><dt>대지</dt><dd>696㎡ (연면적 약 1,330㎡)</dd><dt>용도</dt><dd>근린생활시설</dd><dt>주차</dt><dd>19대</dd></dl></div>
+  </div>
+  <p class="cap">반포주공1단지(1·2·4주구) 평형변경 신청 안내자료(2026년 9월) 기준. 계획은 바뀔 수 있습니다.</p>
+  <div class="gal rv"><img src="s_a9view.jpg" alt="A-9 상가 투시도" loading="lazy"><img src="s_a6view.jpg" alt="A-6 상가 투시도" loading="lazy"></div>
+  <p class="cap">왼쪽 A-9, 오른쪽 A-6 투시도 (계획 이미지로 실제와 다를 수 있습니다)</p>
+</div></section>
+
+<section class="b" id="plan"><div class="w">
+  <span class="no rv">도면</span>
+  <h2 class="rv">층별 도면,<br>직접 넘겨 보세요</h2>
+  <p class="rv">동과 층을 누르면 도면과 호실별 전용면적이 나와요. 도면을 누르면 크게 볼 수 있습니다.</p>
+  <div class="pv">
+    <div class="tabs" id="bt"></div>
+    <div class="fl" id="ft"></div>
+    <div class="pimg"><img id="pi" alt="상가 층별 도면"></div>
+    <div class="pimg" id="pt2" style="margin-top:10px;display:none"><img id="pi2" alt="호실별 전용면적 표"></div>
+    <p class="pnote">초록은 근린생활시설, 분홍은 판매시설 자리예요. 호실 번호와 면적은 계획 단계라 바뀔 수 있고, 분양가는 아직 없습니다.</p>
+  </div>
+</div></section>
+<div class="zoom" id="zm"><button type="button">닫기 ×</button><img alt="크게 본 도면"></div>
+
+<section class="b"><div class="w">
   <span class="no rv">상권</span>
   <h2 class="rv">다 들어차면<br>항아리 상권이 됩니다</h2>
   <p class="rv">항아리처럼 입구는 좁고 안은 넓은 상권이에요. 큰 단지들이 둘러싸고 있어서 주민들이 멀리 나가지 않고 동네 안에서 먹고, 사고, 배웁니다. 손님이 밖으로 잘 새지 않아요.</p>
@@ -127,11 +182,11 @@ footer{padding:36px 0 30px;font-size:13px;line-height:1.7;color:var(--mute);bord
 <section class="b"><div class="w">
   <span class="no rv">솔직하게</span>
   <h2 class="rv">아직 정해지지 않은 것</h2>
-  <p class="rv">계획 단계라 바뀔 수 있는 내용은 일부러 적지 않았어요. 정해지는 대로 이 페이지와 문자로 먼저 알려 드립니다.</p>
+  <p class="rv">도면과 규모는 조합 안내자료에 나온 계획이에요. 분양 조건은 정해지는 대로 이 페이지와 문자로 먼저 알려 드립니다.</p>
   <dl class="tbl rv">
     <div><dt>상가 분양 일정</dt><dd>미정</dd></div>
     <div><dt>분양가</dt><dd>미정</dd></div>
-    <div><dt>상가 위치와 규모</dt><dd>계획 단계</dd></div>
+    <div><dt>도면과 호실</dt><dd>계획 단계 (바뀔 수 있음)</dd></div>
     <div><dt>정해지면</dt><dd class="ok">문자로 제일 먼저</dd></div>
   </dl>
   <figure class="ph rv"><img src="p03.jpg" alt="길 건너 래미안 트리니원" loading="lazy"></figure>
@@ -142,7 +197,7 @@ footer{padding:36px 0 30px;font-size:13px;line-height:1.7;color:var(--mute);bord
 <section class="sk" id="sosik" data-page="반포124 페이지" data-key="124" data-label="반포단지" data-opts="단지내 상가,아파트 청약 소식,투자 상담" data-title="반포124 상가 소식, 먼저 받아 보세요" data-sub="분양 일정과 가격이 정해지는 날 문자로 제일 먼저 보내 드려요. 관심 있는 쪽을 눌러 주세요."></section>
 
 <footer><div class="w">
-  분양 상담 담당자가 운영하는 안내 페이지이며, 시행사·시공사·조합의 공식 홈페이지가 아닙니다. 세대수와 층수는 2026년 12월 기준 공개 자료이고, 상가 계획과 일정은 바뀔 수 있습니다. 임대와 수익, 값이 오르는 것을 보장하지 않습니다. 사진은 2026년 12월 15일 직접 촬영했습니다.<br>담백한 부동산 조우석 팀장 · 010-2508-9369
+  분양 상담 담당자가 운영하는 안내 페이지이며, 시행사·시공사·조합의 공식 홈페이지가 아닙니다. 세대수와 층수는 2026년 12월 기준 공개 자료입니다. 상가 조감도·투시도·도면·규모는 조합 안내자료(2026년)를 옮긴 계획으로 실제와 다를 수 있고, 일정과 분양 조건은 바뀔 수 있습니다. 임대와 수익, 값이 오르는 것을 보장하지 않습니다. 사진은 2026년 12월 15일 직접 촬영했습니다.<br>담백한 부동산 조우석 팀장 · 010-2508-9369
 </div></footer>
 
 <nav class="dock" aria-label="연락하기"><div class="w"><a href="tel:01025089369">전화하기</a><a id="ds" href="sms:01025089369?&body=124">문자 "124" 보내기</a></div></nav>
@@ -150,6 +205,13 @@ footer{padding:36px 0 30px;font-size:13px;line-height:1.7;color:var(--mute);bord
 <script>
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("on");io.unobserve(e.target)}}),{threshold:.15});
 document.querySelectorAll(".rv").forEach(e=>io.observe(e));
+const P={"A-9":[["5층","f11","f10"],["4층","f13","f12"],["3층","f15","f14"],["2층","f17","f16"],["1층","f19","f18"],["지하1층","f21","f20"],["지하2층","f23","f22"]],"A-6":[["5층","f02"],["4층","f03"],["3층","f04"],["2층","f05"],["1층","f06"],["지하1층","f07"]],"A-8":[["2·3층","f08"],["1층","f09"]]};
+let cb="A-9";const $=i=>document.getElementById(i);
+function showF(f){$("pi").src="plan/"+f[1]+".jpg";$("pt2").style.display=f[2]?"block":"none";if(f[2])$("pi2").src="plan/"+f[2]+".jpg";[...$("ft").children].forEach(b=>b.setAttribute("aria-pressed",b.textContent===f[0]))}
+function showB(b){cb=b;[...$("bt").children].forEach(x=>x.setAttribute("aria-pressed",x.textContent===b));$("ft").innerHTML="";P[b].forEach(f=>{const x=document.createElement("button");x.type="button";x.textContent=f[0];x.onclick=()=>showF(f);$("ft").appendChild(x)});showF(P[b].find(f=>f[0]==="1층")||P[b][0])}
+Object.keys(P).forEach(b=>{const x=document.createElement("button");x.type="button";x.textContent=b;x.onclick=()=>showB(b);$("bt").appendChild(x)});showB("A-9");
+["pi","pi2"].forEach(i=>$(i).onclick=e=>{$("zm").querySelector("img").src=e.target.src;$("zm").classList.add("on")});
+$("zm").querySelector("button").onclick=()=>$("zm").classList.remove("on");
 if(/iPhone|iPad/.test(navigator.userAgent))document.getElementById("ds").href="sms:01025089369&body=124";
 </script>
 <!-- 소식 먼저 받기 공통 부품 (2026-12-16). 페이지에는 .sk 상자만 두고, 이 style+script는 </body> 앞에 한 번 넣는다.
