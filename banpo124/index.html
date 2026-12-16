@@ -8,7 +8,7 @@
 <meta name="description" content="디에이치 반포124 단지내 상가 A-6·A-8·A-9 층별 도면과 드론 현장. 분양 일정과 가격이 정해지면 문자로 먼저 알려 드립니다.">
 <meta property="og:title" content="디에이치 반포124 단지내 상가">
 <meta property="og:description" content="세 동 층별 도면 · 2026년 11월 드론 현장 · 상가 상담 조우석 팀장">
-<meta property="og:image" content="https://home-j.com/banpo124/og.jpg">
+<meta property="og:image" content="https://home-j.com/banpo124/og_dusk.jpg">
 <meta property="og:url" content="https://home-j.com/banpo124/">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -320,7 +320,7 @@ document.querySelectorAll(".rv,[data-io]").forEach(e=>io.observe(e));
 const vo=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.play().catch(()=>{})}else v.pause()}),{threshold:.3});
 document.querySelectorAll("video[data-auto]").forEach(v=>vo.observe(v));
 // 탭: 보고 있는 곳 표시
-const tabs=[...document.querySelectorAll(".tabs a")],to=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){tabs.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id));const on=tabs.find(a=>a.classList.contains("on"));on&&on.scrollIntoView({block:"nearest",inline:"center"})}}),{rootMargin:"-45% 0px -50% 0px"});
+const tabs=[...document.querySelectorAll(".tabs a")],to=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){tabs.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id));const on=tabs.find(a=>a.classList.contains("on"));if(on&&on!==window.__tab){window.__tab=on;const ul=on.closest("ul");ul.scrollTo({left:on.offsetLeft-(ul.clientWidth-on.offsetWidth)/2,behavior:"smooth"})}}}),{rootMargin:"-45% 0px -50% 0px"});
 tabs.forEach(a=>{const t=document.querySelector(a.getAttribute("href"));t&&to.observe(t)});
 const P={"A-9":["지하4~지상5층 · 가장 큰 상가",[["5층","f11","f10"],["4층","f13","f12"],["3층","f15","f14"],["2층","f17","f16"],["1층","f19","f18"],["지하1층","f21","f20"],["지하2층","f23","f22"]]],"A-6":["지하4~지상5층 · 구반포역 앞",[["5층","f02"],["4층","f03"],["3층","f04"],["2층","f05"],["1층","f06"],["지하1층","f07"]]],"A-8":["지하1~지상3층 · 작은 동",[["2·3층","f08"],["1층","f09"]]]};
 const $=i=>document.getElementById(i);
