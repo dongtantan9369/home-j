@@ -75,6 +75,7 @@ footer p+p{margin-top:6px}
  <a class="site" href="https://edition-wirye.com/?from=home-j">
   <img src="img/edition.webp" alt="" style="object-position:50% 60%"><div class="cap"><h2>호반써밋<br>에디션 위례</h2><p>위례신도시 48층 주거형 오피스텔<br>선착순 분양 먼저 등록</p><span class="go">현장 보기</span></div></a>
 </main>
+<section class="sk" id="sosik" style="--sk-bg:#1d2b3a;--sk-acc:#cfae74;--sk-acc-ink:#1d2b3a" data-page="home-j 첫화면" data-key="전체" data-label="첫화면" data-opts="아파트·오피스텔,상가,지역 상관없이 좋은 물건" data-title="좋은 물건이 나오면 먼저 알려 드릴게요" data-sub="새 분양 현장, 조건 좋은 잔여 호실, 상가 소식을 문자로 먼저 보내 드려요. 관심 있는 쪽을 눌러 주세요."></section>
 <section class="more">
  <h2>현장 이야기 더 보기</h2>
  <div class="row"><a href="https://blog.naver.com/team_leader_jo">네이버 블로그 <span>직접 가 보고 쓴 글</span></a></div>
@@ -89,5 +90,97 @@ footer p+p{margin-top:6px}
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.18});
 document.querySelectorAll('.site').forEach(s=>io.observe(s));
 </script>
+<!-- 소식 먼저 받기 공통 부품 (2026-12-16). 페이지에는 .sk 상자만 두고, 이 style+script는 </body> 앞에 한 번 넣는다.
+     상자 속성: data-page(시트 '내용'에 적힐 페이지 이름) data-key(키워드, 고르기 칸이 있으면 고른 것) data-label(팀장님 알림 문자에 쓸 이름 — 상가·약국·3D·124 글자 넣지 말 것)
+     data-opts(고르기 칸, 쉼표) data-modal="1"이면 떠 있는 단추로 여는 창. -->
+<style>
+.sk{--sk-bg:#16213a;--sk-ink:#fff;--sk-sub:rgba(255,255,255,.72);--sk-acc:#e6c681;--sk-acc-ink:#16213a;--sk-field:#fff;--sk-field-ink:#1d2433;
+  background:var(--sk-bg);color:var(--sk-ink);font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;word-break:keep-all;-webkit-text-size-adjust:100%}
+.sk *{box-sizing:border-box}
+.sk-in{max-width:560px;margin:0 auto;padding:44px 22px 40px}
+.sk-eye{margin:0 0 8px;font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--sk-acc)}
+.sk-h{margin:0 0 10px;font-size:24px;line-height:1.35;font-weight:800;color:var(--sk-ink)}
+.sk-sub{margin:0 0 22px;font-size:15.5px;line-height:1.6;color:var(--sk-sub)}
+.sk-ops{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.sk-op{border:1.5px solid rgba(255,255,255,.35);background:transparent;color:var(--sk-ink);border-radius:999px;padding:9px 15px;font:inherit;font-size:15px;cursor:pointer}
+.sk-op[aria-pressed="true"]{background:var(--sk-acc);border-color:var(--sk-acc);color:var(--sk-acc-ink);font-weight:700}
+.sk-in input[type=tel],.sk-in input[type=text]{display:block;width:100%;margin:0 0 10px;padding:15px 16px;border:0;border-radius:12px;background:var(--sk-field);color:var(--sk-field-ink);font:inherit;font-size:17px}
+.sk-agree{display:flex;align-items:flex-start;gap:8px;margin:4px 0 6px;font-size:14px;line-height:1.5;color:var(--sk-sub)}
+.sk-agree input{width:20px;height:20px;margin:1px 0 0;flex:none;accent-color:var(--sk-acc)}
+.sk-agree button{border:0;background:none;color:var(--sk-ink);text-decoration:underline;font:inherit;font-size:13.5px;padding:0;cursor:pointer}
+.sk-more{margin:0 0 8px;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.08);font-size:13px;line-height:1.6;color:var(--sk-sub)}
+.sk-btn{display:block;width:100%;margin:12px 0 0;padding:16px;border:0;border-radius:12px;background:var(--sk-acc);color:var(--sk-acc-ink);font:inherit;font-size:18px;font-weight:800;cursor:pointer}
+.sk-btn:disabled{opacity:.6}
+.sk-err{min-height:1.4em;margin:8px 0 0;font-size:14px;color:#ffb4a8}
+.sk-done{padding:8px 0 4px;font-size:17px;line-height:1.6}
+.sk-done b{display:block;font-size:22px;margin-bottom:6px;color:var(--sk-acc)}
+.sk-done a{color:var(--sk-ink)}
+/* 떠 있는 창 */
+.sk[data-modal="1"]{position:fixed;inset:0;z-index:9999;display:none;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.45)}
+.sk[data-modal="1"].on{display:flex}
+.sk[data-modal="1"] .sk-in{width:100%;max-height:92vh;overflow:auto;background:var(--sk-bg);border-radius:20px 20px 0 0;padding:30px 22px calc(26px + env(safe-area-inset-bottom))}
+.sk-x{float:right;margin:-14px -8px 0 0;border:0;background:none;color:var(--sk-sub);font-size:28px;line-height:1;cursor:pointer}
+.sk-fab{position:fixed;z-index:9998;right:14px;bottom:calc(16px + env(safe-area-inset-bottom));border:0;border-radius:999px;padding:12px 18px;background:#16213a;color:#fff;font:700 15px "Pretendard",system-ui,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.25);cursor:pointer}
+</style>
+<script>
+(function(){
+  var FORM="https://docs.google.com/forms/d/e/1FAIpQLSdbbFREBaPp9DqIyUnWFLy3IgQFdKlmlarFE0PG_oO28P-M9w/formResponse";
+  var E={route:"entry.213537295",key:"entry.130196831",phone:"entry.795427489",name:"entry.1209082291",memo:"entry.1878159230"};
+  var HOOK="https://hook.eu1.make.com/5rye1t764050hxws5w8lhvmitsdizxcu";
+  var KW=/상가|약국|3d|124/gi;
+  var from=(new URLSearchParams(location.search).get("from")||"").slice(0,30);
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+  document.querySelectorAll(".sk").forEach(function(box,i){
+    var d=box.dataset, opts=(d.opts||"").split(",").map(function(s){return s.trim()}).filter(Boolean), id="sk"+i;
+    var title=box.getAttribute("data-title")||"새 소식이 나오면 먼저 알려 드릴게요";
+    var sub=box.getAttribute("data-sub")||"";
+    var html='<div class="sk-in">'+(d.modal==="1"?'<button type="button" class="sk-x" aria-label="닫기">×</button>':'')+
+      '<p class="sk-eye">소식 먼저 받기</p><h2 class="sk-h">'+esc(title)+'</h2>'+(sub?'<p class="sk-sub">'+esc(sub)+'</p>':'')+
+      '<form class="sk-f" novalidate>'+
+      (opts.length?'<div class="sk-ops" role="group" aria-label="관심 고르기">'+opts.map(function(o){return '<button type="button" class="sk-op" aria-pressed="false">'+esc(o)+'</button>'}).join("")+'</div>':'')+
+      '<input type="tel" inputmode="numeric" autocomplete="tel" placeholder="휴대폰 번호" aria-label="휴대폰 번호">'+
+      '<input type="text" autocomplete="name" maxlength="20" placeholder="성함 (안 적으셔도 돼요)" aria-label="성함">'+
+      '<label class="sk-agree"><input type="checkbox"><span>개인정보 수집·이용에 동의합니다 (필수) <button type="button" class="sk-mb">자세히</button></span></label>'+
+      '<p class="sk-more" hidden>받는 것: 휴대폰 번호, 성함(선택)<br>쓰는 곳: 분양·매물 소식 문자 안내<br>보관: 1년. "그만"이라고 문자 주시면 바로 지웁니다.<br>받는 사람: 담백한 부동산 조우석 팀장 (010-2508-9369)</p>'+
+      '<button class="sk-btn" type="submit">소식 먼저 받기</button><p class="sk-err" role="alert"></p></form>'+
+      '<div class="sk-done" hidden><b>등록됐어요</b>새 소식이 나오면 제일 먼저 문자 드릴게요.<br>지금 궁금한 게 있으면 <a href="tel:01025089369">010-2508-9369</a>로 편하게 연락 주세요.</div></div>';
+    box.innerHTML=html;
+    var f=box.querySelector(".sk-f"), err=box.querySelector(".sk-err"), btn=box.querySelector(".sk-btn");
+    box.querySelectorAll(".sk-op").forEach(function(b){b.addEventListener("click",function(){b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")==="true"?"false":"true")})});
+    box.querySelector(".sk-mb").addEventListener("click",function(e){e.preventDefault();var m=box.querySelector(".sk-more");m.hidden=!m.hidden});
+    var tel=box.querySelector("input[type=tel]");
+    tel.addEventListener("input",function(){var n=tel.value.replace(/\D/g,"").slice(0,11);tel.value=n.length>7?n.replace(/^(\d{3})(\d{3,4})(\d{4})$/,"$1-$2-$3"):n.length>3?n.slice(0,3)+"-"+n.slice(3):n});
+    if(d.modal==="1"){
+      var fab=document.createElement("button");fab.type="button";fab.className="sk-fab";fab.textContent=d.fab||"소식 먼저 받기";document.body.appendChild(fab);
+      fab.addEventListener("click",function(){box.classList.add("on")});
+      box.querySelector(".sk-x").addEventListener("click",function(){box.classList.remove("on")});
+      box.addEventListener("click",function(e){if(e.target===box)box.classList.remove("on")});
+    }
+    var done=false; try{done=localStorage.getItem("sk_"+(d.page||""))==="1"}catch(_){}
+    if(done){f.hidden=true;box.querySelector(".sk-done").hidden=false}
+    f.addEventListener("submit",function(e){
+      e.preventDefault(); err.textContent="";
+      var n=tel.value.replace(/\D/g,"");
+      if(!/^01[016789]\d{7,8}$/.test(n)){err.textContent="휴대폰 번호를 확인해 주세요.";tel.focus();return}
+      if(!box.querySelector(".sk-agree input").checked){err.textContent="개인정보 수집·이용에 동의해 주세요.";return}
+      var phone=n.replace(/^(\d{3})(\d{3,4})(\d{4})$/,"$1-$2-$3");
+      var name=box.querySelector("input[type=text]").value.trim().slice(0,20);
+      var picked=[].map.call(box.querySelectorAll('.sk-op[aria-pressed="true"]'),function(b){return b.textContent});
+      var key=picked.length?picked.join(", "):(d.key||"");
+      var memo=(d.page||location.pathname)+(picked.length?" | 관심: "+picked.join(", "):"")+(from?" | from="+from:"");
+      btn.disabled=true;
+      var p=new URLSearchParams();p.append(E.route,"홈페이지");p.append(E.key,key);p.append(E.phone,phone);p.append(E.name,name);p.append(E.memo,memo);
+      var label=(d.label||"홈페이지").replace(KW,"").trim()||"홈페이지";
+      var text=("소식받기 "+label+" / "+(name?name.replace(KW,"").slice(0,6)+" / ":"")+phone);
+      try{fetch(HOOK,{method:"POST",mode:"no-cors",keepalive:true,body:new URLSearchParams({text:text,name:name||"-",type:"소식받기",phone:phone,kind:"소식"})}).catch(function(){})}catch(_){}
+      fetch(FORM,{method:"POST",mode:"no-cors",keepalive:true,body:p}).catch(function(){}).then(function(){
+        try{localStorage.setItem("sk_"+(d.page||""),"1")}catch(_){}
+        f.hidden=true;box.querySelector(".sk-done").hidden=false;btn.disabled=false;
+      });
+    });
+  });
+})();
+</script>
+
 </body>
 </html>
