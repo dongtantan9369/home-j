@@ -447,8 +447,8 @@ section.sk{--sk-bg:#17212e;--sk-acc:#e2bf7e;--sk-acc-ink:#17212e;border-top:1px 
 .locmap .rs{stroke:#3a4a5e;stroke-width:1.2}.locmap .rm{stroke:#5b6d82;stroke-width:2.4}.locmap .rb{stroke:#8394a8;stroke-width:4}
 .locmap .ze{fill:rgba(169,196,220,.28);stroke:#a9c4dc;stroke-width:2.5}.locmap .zh{fill:rgba(240,176,122,.18);stroke:#d9a06a;stroke-width:2;stroke-dasharray:6 5}
 .locmap .zs{fill:#e2bf7e;stroke:#fff;stroke-width:2.5}
-.locmap .ln{stroke:#e2bf7e;stroke-width:3.5;stroke-dasharray:1;stroke-dashoffset:1}
-#lmL2{stroke:#f0d6a8;stroke-width:3}
+.locmap .ln{vector-effect:none;stroke:#e2bf7e;stroke-dasharray:1;stroke-dashoffset:1}
+#lmL2{stroke:#f0d6a8}
 .lmt{position:absolute;inset:0;pointer-events:none}
 .lmt>*{position:absolute;left:0;top:0;will-change:transform,opacity;transition:opacity .35s}
 .tg{display:block;white-space:nowrap;translate:-50% -50%;color:#fff;font-size:14px;font-weight:650;text-shadow:0 1px 6px rgba(0,0,0,.7)}
@@ -457,6 +457,7 @@ section.sk{--sk-bg:#17212e;--sk-acc:#e2bf7e;--sk-acc-ink:#17212e;border-top:1px 
 .tg.big b{display:block;font-size:15.5px}.tg.big small{display:block;margin-top:2px;font-size:12.5px;font-weight:500;color:#c8d0d7}
 .tg.ed{translate:-30% -150%}.tg.ho{border-color:rgba(217,160,106,.7);translate:-50% -50%}
 .tg.dist{padding:5px 12px;border-radius:999px;background:#e2bf7e;color:#17212e;font-size:14.5px;font-weight:800;text-shadow:none}
+.tg.d1{translate:-55% -175%}.tg.d2{translate:-85% 60%}
 .pinw{translate:-50% -100%;text-align:center;opacity:1}
 .pinw .pin{display:block;width:40px;height:52px;margin:0 auto;opacity:0;transform:translateY(-120px);filter:drop-shadow(0 6px 8px rgba(0,0,0,.5))}
 .pinw.drop .pin{opacity:1;transform:none;transition:transform .7s cubic-bezier(.3,1.6,.5,1),opacity .2s}
@@ -803,7 +804,7 @@ addEventListener('scroll',spy,{passive:true});spy();
   w.setAttribute('transform','translate('+W/2+' '+Hh/2+') scale('+k+') translate('+-cx+' '+cy+')');
   w.style.opacity=.25+.75*pt(t,0,.1);svg.style.setProperty('--k',k);
   const e=pt(t,.42,.54),h=pt(t,.5,.6),d=pt(t,.62,.7),l1=pt(t,.7,.8),l2=pt(t,.76,.86);
-  E.style.opacity=e;H.style.opacity=h;S.style.opacity=d;L1.style.strokeDashoffset=1-l1;L2.style.strokeDashoffset=1-l2;
+  E.style.opacity=e;H.style.opacity=h;S.style.opacity=d;L1.style.strokeWidth=3.5/k;L2.style.strokeWidth=3/k;L1.style.strokeDashoffset=1-l1;L2.style.strokeDashoffset=1-l2;
   const op={st:1-pt(t,.4,.5),ed:e,ho:h,d1:l1>.9?1:0,d2:l2>.9?1:0};
   tags.forEach(el=>{const q=P[el.dataset.p],x=W/2+(q[0]-cx)*k,y=Hh/2+(cy-q[1])*k;el.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px)';
    const c=el.classList;el.style.opacity=c.contains('st')?op.st:c.contains('ed')?op.ed:c.contains('ho')?op.ho:c.contains('d1')?op.d1:c.contains('d2')?op.d2:1});
