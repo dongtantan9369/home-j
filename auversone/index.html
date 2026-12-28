@@ -273,6 +273,17 @@ footer p+p{margin-top:5px}
 .zm #zoom{display:block}
 #zoom img{width:100%;max-width:1500px;margin:64px auto 24px;background:#fff}
 #zoom button{position:fixed;right:12px;top:8px;min-height:46px;padding:0 20px;border:1px solid rgba(255,255,255,.6);border-radius:24px;background:rgba(10,14,17,.7);color:#fff;font-size:16px;font-weight:600;cursor:pointer}
+
+/* 3D 미리보기 등록 창: 3D 단추(data-g3d)를 누르면 뜬다. 성함·휴대전화·동의만 받고, 등록되면 3D 로 넘긴다 */
+#g3{position:fixed;z-index:60;inset:0;display:none;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:14px;background:rgba(12,20,26,.72)}
+.g3 #g3{display:flex}.g3,.g3 body{overflow:hidden}
+#g3 .b{position:relative;width:100%;max-width:460px;margin:auto;padding:26px 22px 20px;background:#fff;box-shadow:0 20px 60px rgba(10,16,20,.4)}
+#g3 h2{font-size:25px;padding-right:58px}
+#g3 form{margin-top:18px}
+#g3 .ok{margin-top:18px}
+#g3 .msg{margin-top:2px}
+#g3 .note{margin-top:12px;font-size:14.5px;color:var(--sub)}
+#g3 .x{position:absolute;right:4px;top:4px;min-height:48px;padding:0 16px;border:0;background:none;color:var(--sub);font-size:15.5px;font-weight:600;cursor:pointer}
 [hidden]{display:none!important}
 
 /* 나타나기 */
@@ -342,6 +353,7 @@ footer p+p{margin-top:5px}
   .bar .y{background:var(--pool);border-color:var(--pool)}
   #ev{left:auto;right:136px;bottom:28px;width:410px;box-shadow:0 20px 60px rgba(15,25,30,.32);transform:translateY(calc(100% + 40px))}
   #ev h2{font-size:29px}
+  #g3 .b{padding:36px 36px 28px}#g3 h2{font-size:29px}
 }
 @media (min-width:1200px){
   #mb{display:none}
@@ -379,7 +391,7 @@ footer p+p{margin-top:5px}
   <div class="intro"><div class="wrap">
     <h1><small>헤이리 오베르원</small>십 년을 살아 보고<br>내 집을 준비합니다</h1>
     <p>파주 탄현 협동조합형 민간임대 아파트, <span style="white-space:nowrap">전용 59㎡·74㎡</span> <span style="white-space:nowrap">총 1,122세대(계획)</span></p>
-    <div class="acts"><a class="btn y hgo" href="#reg">방문 예약</a><a class="btn pill" href="https://home-j.com/auversone/3d/">3D로 단지 미리 보기</a><button type="button" class="btn pill" id="again">영상 다시 보기</button></div>
+    <div class="acts"><a class="btn y hgo" href="#reg">방문 예약</a><a class="btn pill" href="3d/" data-g3d>3D로 단지 미리 보기</a><button type="button" class="btn pill" id="again">영상 다시 보기</button></div>
     <p class="cg">CG 조감도·영상으로 실제와 다릅니다. 조합원 모집 중이며 사업계획승인 전입니다. <span style="white-space:nowrap">항공 사진 © Esri, Maxar, Earthstar Geographics</span></p>
   </div></div>
 </div>
@@ -515,8 +527,8 @@ footer p+p{margin-top:5px}
   <div class="v"><img src="img/m_dusk.webp" alt="해 질 무렵의 헤이리 오베르원 조감도(CG)" loading="lazy"></div>
   <div class="t"><div class="wrap">
     <h2>열두 개 동을<br><b>3D로 미리 둘러보세요</b></h2>
-    <p class="lead">단지 배치와 동 높이를 3D로 돌려 볼 수 있습니다.</p>
-    <a class="btn" href="https://home-j.com/auversone/3d/">3D로 단지 미리 보기</a>
+    <p class="lead">단지를 돌려 보고, 동과 층, 호를 골라 창밖과 햇빛을 볼 수 있습니다. 성함과 휴대전화를 남기시면 바로 열려요.</p>
+    <a class="btn" href="3d/" data-g3d>3D로 단지 미리 보기</a>
     <p class="cg">CG 조감도와 3D는 이해를 돕기 위해 만든 것으로 실제와 다릅니다.</p>
   </div></div>
 </section>
@@ -630,6 +642,21 @@ footer p+p{margin-top:5px}
   <div class="x"><button type="button" id="evN">오늘 그만 보기</button><button type="button" id="evC">닫기</button></div>
 </aside>
 
+<div id="g3" role="dialog" aria-modal="true" aria-labelledby="g3t"><div class="b">
+  <button type="button" class="x" id="g3x">닫기</button>
+  <h2 id="g3t">3D 미리보기<br><b>등록하면 바로 열립니다</b></h2>
+  <p class="lead">성함과 휴대전화를 남겨 주시면 3D 미리보기가 바로 열립니다. 남겨 주신 번호로 담당자가 안내 연락을 드릴 수 있어요.</p>
+  <form id="g3f" novalidate>
+    <label class="f" for="g3n">성함<i class="rq">필수</i><input id="g3n" type="text" autocomplete="name" placeholder="예) 홍길동"></label>
+    <label class="f" for="g3p">휴대전화<i class="rq">필수</i><input id="g3p" type="tel" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000"></label>
+    <label class="ok" for="g3a" id="g3k"><input type="checkbox" id="g3a"><span><b>[필수] 개인정보 수집·이용에 동의합니다</b></span></label>
+    <details class="more"><summary>내용 보기</summary><p>받는 것: 성함, 휴대전화<br>쓰는 곳: 3D 미리보기 제공과 상담 연락<br>보관: 상담 종료 후 3개월 이내 파기<br>받는 곳: 헤이리 오베르원 상담 담당자<br>동의를 거부하실 수 있으나, 거부하시면 3D 미리보기를 보실 수 없습니다.</p></details>
+    <p class="msg" id="g3m" role="alert"></p>
+    <button class="go" id="g3b">등록하고 3D 보기</button>
+  </form>
+  <p class="note">한 번 등록하시면 이 휴대폰·컴퓨터에서는 다시 묻지 않습니다.</p>
+</div></div>
+
 <div id="zoom" role="dialog" aria-label="그림 크게 보기"><img alt=""><button type="button">닫기</button></div>
 <iframe name="gf_target" id="gf_target" hidden title="신청 보내기"></iframe>
 <script>
@@ -638,6 +665,9 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],roo
 const SITE={"key":"auversone","short":"오베르원","units":[{"name":"59A","desc":"전용 59.87㎡ · 410세대 · 4베이 판상형, 가장 많은 타입","iso":"iso59a.webp","plan":"plan59a.webp","spec":[["전용면적","59.87㎡","18.11평"],["공급면적","82.78㎡","25.04평"],["계약면적","138.91㎡",""],["세대수","410세대",""]]},{"name":"59B","desc":"전용 59.91㎡ · 202세대 · 타워형","iso":"iso59b.webp","plan":"plan59b.webp","spec":[["전용면적","59.91㎡","18.12평"],["공급면적","83.63㎡","25.30평"],["계약면적","139.79㎡",""],["세대수","202세대",""]]},{"name":"59C","desc":"전용 59.75㎡ · 156세대 · 타워형","iso":"iso59c.webp","plan":"plan59c.webp","spec":[["전용면적","59.75㎡","18.07평"],["공급면적","82.85㎡","25.06평"],["계약면적","138.87㎡",""],["세대수","156세대",""]]},{"name":"59D","desc":"전용 59.89㎡ · 184세대 · 3면 발코니 판상형","iso":"iso59d.webp","plan":"plan59d.webp","spec":[["전용면적","59.89㎡","18.12평"],["공급면적","82.95㎡","25.09평"],["계약면적","139.10㎡",""],["세대수","184세대",""]]},{"name":"74A","desc":"전용 74.92㎡ · 84세대 · 4베이 판상형","iso":"iso74a.webp","plan":"plan74a.webp","spec":[["전용면적","74.92㎡","22.66평"],["공급면적","102.61㎡","31.04평"],["계약면적","172.85㎡",""],["세대수","84세대",""]]},{"name":"74B","desc":"전용 74.93㎡ · 58세대 · 4베이 판상형","iso":"iso74b.webp","plan":"plan74b.webp","spec":[["전용면적","74.93㎡","22.67평"],["공급면적","103.00㎡","31.16평"],["계약면적","173.25㎡",""],["세대수","58세대",""]]},{"name":"74C","desc":"전용 74.95㎡ · 28세대 · 3면 발코니 판상형","iso":"iso74c.webp","plan":"plan74c.webp","spec":[["전용면적","74.95㎡","22.67평"],["공급면적","102.86㎡","31.12평"],["계약면적","173.13㎡",""],["세대수","28세대",""]]}],"hero":{"pc":"img/hero_pc.webp","m":"img/hero_m.webp","video":"img/hero_pc.mp4","video_m":"img/hero_m.mp4","alt":"헤이리 오베르원 조감도(CG)"},"form":{"FORM_ID":"1FAIpQLSd_80SHWXUzmf_Jv7Cm8_k5ACy-u2F_JMDki0DdnDa4_qXfmA","entry":{"kind":"256423626","name":"2063327383","phone":"1789542036","gender":"29238059","birth":"1291865717","addr":"1002992092","type":"1360839910","intent":"1644185587","purpose":"548428097","memo":"1734339958","mkt":"489905474","src":"1484803782"},"sms_hook":"https://hook.eu1.make.com/5rye1t764050hxws5w8lhvmitsdizxcu"}};
 const GF=SITE.form||{},SMS_HOOK=GF.sms_hook||'';
 const press=(box,b)=>box.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+const telFmt=e=>{const n=e.target.value.replace(/\D/g,'').slice(0,11);e.target.value=n.length<4?n:n.length<8?n.slice(0,3)+'-'+n.slice(3):n.slice(0,3)+'-'+n.slice(3,-4)+'-'+n.slice(-4)};
+/* 3D 미리보기를 열어도 되는 브라우저 표시. 3D 페이지(틀.html 맨 위)가 같은 이름을 본다 */
+const G3K=SITE.key+'_3d_ok',g3ok=()=>{try{return localStorage.getItem(G3K)==='1'}catch(_){return false}},g3set=()=>{try{localStorage.setItem(G3K,'1');return true}catch(_){return false}};
 
 /* ===== 신청 보내기: 구글폼(명단 시트) + 담당자 문자 ===== */
 function sendToGoogle(d){return new Promise(res=>{
@@ -655,7 +685,7 @@ function smsText(d){
   let s=head+(ty&&bytes(ty)<=room?' / '+ty:'')+tail;while(bytes(s)>90)s=s.slice(0,-1);return s}
 /* 실패해도 신청에는 영향 없음 */
 function notifySms(d){if(!GF.FORM_ID||!SMS_HOOK)return;try{
-  fetch(SMS_HOOK,{method:'POST',mode:'no-cors',keepalive:true,body:new URLSearchParams({site:SITE.key,text:smsText(d),name:d.name,type:d.type,phone:d.phone,kind:d.kind})}).catch(()=>{})}catch(_){}}
+  fetch(SMS_HOOK,{method:'POST',mode:'no-cors',keepalive:true,body:new URLSearchParams({site:SITE.key,text:smsText(d),name:d.name,type:d.type,phone:d.phone,kind:d.hk||d.kind})}).catch(()=>{})}catch(_){}}
 
 /* ===== 타입(평면) 고르기 ===== */
 (function(){const U=SITE.units||[],box=$('#uPick');if(!box||!U.length)return;
@@ -674,8 +704,8 @@ function notifySms(d){if(!GF.FORM_ID||!SMS_HOOK)return;try{
 (function(){const f=$('#f');if(!f)return;
   const KEY=SITE.key+(GF.FORM_ID?'_reg_v2':'_reg_test');let mine=null;try{mine=JSON.parse(localStorage.getItem(KEY)||'null')}catch(_){}
   const say=(t,ok)=>{const m=$('#fm');m.classList.toggle('yes',!!ok);m.textContent=t},TEST=GF.FORM_ID?'':' (시험 화면이라 실제로 접수되지는 않았습니다)';
-  if(mine&&mine.phone)say('이미 신청하셨습니다. 내용을 고치시려면 다시 적어 주세요.');
-  $('#fp').oninput=e=>{const n=e.target.value.replace(/\D/g,'').slice(0,11);e.target.value=n.length<4?n:n.length<8?n.slice(0,3)+'-'+n.slice(3):n.slice(0,3)+'-'+n.slice(3,-4)+'-'+n.slice(-4)};
+  if(mine&&mine.phone){say('이미 신청하셨습니다. 내용을 고치시려면 다시 적어 주세요.');g3set()}   /* 방문·상담을 신청한 분은 3D 도 다시 묻지 않는다 */
+  $('#fp').oninput=telFmt;
   const bd=$('#fbd');if(bd)bd.oninput=e=>{e.target.value=e.target.value.replace(/\D/g,'').slice(0,6)};
   /* 방문 날짜: 오늘부터 여드레(오후 4시가 넘으면 내일부터). 고르지 않으면 상담 신청 */
   const vdBox=$('#vd');if(vdBox){const W='일월화수목금토',now=new Date(),st=now.getHours()>=16?1:0;let h='';
@@ -699,10 +729,39 @@ function notifySms(d){if(!GF.FORM_ID||!SMS_HOOK)return;try{
     d.again=!!(mine&&mine.phone===d.phone);d.kind=(vd?'방문예약':'상담신청')+(d.again?'(정정)':'');d.src=new URLSearchParams(location.search).get('from')||'';
     b.disabled=true;b.textContent='신청하고 있습니다';say('');
     notifySms(d);await sendToGoogle(d);
-    b.disabled=false;b.textContent=label;mine=d;try{localStorage.setItem(KEY,JSON.stringify(d))}catch(_){}
+    b.disabled=false;b.textContent=label;mine=d;try{localStorage.setItem(KEY,JSON.stringify(d))}catch(_){}g3set();
     say((d.again?'고친 내용으로 다시 접수되었습니다.':d.name+'님, '+(vd?d.visit+' 방문 예약이 접수되었습니다. 담당자가 확인 전화를 드리겠습니다.':'상담 신청이 접수되었습니다. 담당자가 곧 전화드리겠습니다.'))+TEST,true);
     $('#fm').scrollIntoView({block:'center',behavior:'smooth'})};
   $('#fa').onchange=()=>{$('#okb').classList.remove('need')};
+})();
+
+/* ===== 3D 미리보기 등록 창: 성함·휴대전화·동의를 남긴 분만 3D 가 열린다 =====
+   page.html 에 #g3 창과 data-g3d 가 붙은 3D 단추가 있을 때만 움직인다. 한 번 등록한 브라우저는 다시 묻지 않는다.
+   3D 주소를 바로 연 사람은 3D 페이지가 ?open=3d 를 붙여 이리로 돌려보낸다. 명단에는 등록구분 "3D 미리보기"로 들어간다. */
+(function(){const g=$('#g3'),f=$('#g3f'),links=$$('a[data-g3d]');if(!g||!f)return;
+  const Q=new URLSearchParams(location.search),came=Q.get('open')==='3d',TEST=GF.FORM_ID?'':' (시험 화면이라 실제로 접수되지는 않았습니다)';
+  let url=links[0]?links[0].href:'',last=null;
+  const say=(t,ok)=>{const m=$('#g3m');m.classList.toggle('yes',!!ok);m.textContent=t};
+  const open=a=>{if(a&&a.href)url=a.href;last=a||null;say('');root.classList.add('g3');g.scrollTop=0;if(window.evOff)window.evOff();if(innerWidth>=860)setTimeout(()=>$('#g3n').focus(),80)};
+  window.g3Off=()=>{root.classList.remove('g3');if(last)last.focus({preventScroll:true})};
+  links.forEach(a=>a.addEventListener('click',e=>{if(g3ok())return;e.preventDefault();open(a)}));
+  $('#g3x').onclick=window.g3Off;g.addEventListener('click',e=>{if(e.target===g)window.g3Off()});
+  $('#g3p').oninput=telFmt;f.addEventListener('input',()=>{if(!$('#g3m').classList.contains('yes'))say('')});
+  $('#g3a').onchange=()=>$('#g3k').classList.remove('need');
+  f.onsubmit=async e=>{e.preventDefault();const b=$('#g3b');if(b.disabled)return;const label=b.textContent;
+    /* 문자 알림에는 "3D" 글자를 넣지 않는다(담당자 휴대폰의 키워드 규칙이 알림을 다시 잡는 일이 있었다) */
+    const d={name:$('#g3n').value.trim(),phone:$('#g3p').value.trim(),gender:'',birth:'',addr:'',type:'',intent:'',purpose:'',memo:'',mkt:'미동의',kind:'3D 미리보기',hk:'단지 미리보기',vsms:'단지 미리보기',src:Q.get('from')||(came?'3d':'')};
+    if(d.name.length<2){say('성함을 적어 주세요.');$('#g3n').focus();return}
+    if(!/^01[016789]-\d{3,4}-\d{4}$/.test(d.phone)){say('휴대전화 번호를 다시 확인해 주세요.');$('#g3p').focus();return}
+    if(!$('#g3a').checked){say('개인정보 수집·이용에 동의해 주세요. 동의하셔야 3D 미리보기가 열립니다.');const k=$('#g3k');k.classList.remove('need');void k.offsetWidth;k.classList.add('need');return}
+    b.disabled=true;b.textContent='등록하고 있습니다';say('');
+    notifySms(d);await sendToGoogle(d);
+    const kept=g3set();say(d.name+'님, 등록되었습니다. 3D 미리보기를 엽니다.'+TEST,true);
+    /* 표시를 남기지 못하는 브라우저면 10분 동안만 통하는 표를 주소에 붙여 보낸다 */
+    setTimeout(()=>{b.disabled=false;b.textContent=label;if(url)location.href=url+(kept?'':(url.indexOf('?')<0?'?':'&')+'t='+Date.now().toString(36))},700)};
+  addEventListener('pageshow',e=>{if(e.persisted&&root.classList.contains('g3')){f.reset();say('');window.g3Off()}});
+  if(came){Q.delete('open');const r=Q.toString();history.replaceState(history.state,'',location.pathname+(r?'?'+r:''));
+    if(g3ok()&&url)location.replace(url);else addEventListener('load',()=>setTimeout(()=>open(null),300))}
 })();
 
 /* ===== 메뉴, 첫 화면, 사진 넘기기, 그림 크게 보기, 방문 안내 창 ===== */
@@ -736,21 +795,21 @@ const zm=$('#zoom');if(zm){const zi=zm.querySelector('img');
   window.zoomOff=()=>{root.classList.remove('zm');zi.removeAttribute('src')};
   document.addEventListener('click',e=>{const t=e.target.closest('[data-big]');if(!t)return;zi.src=t.dataset.big||t.currentSrc||t.src;zi.alt=t.alt||'';root.classList.add('zm');zm.scrollTop=0;evOff();zm.querySelector('button').focus()});
   zm.querySelector('button').onclick=zoomOff;zm.addEventListener('click',e=>{if(e.target===zm)zoomOff()})}
-addEventListener('keydown',e=>{if(e.key==='Escape'){if(root.classList.contains('zm'))window.zoomOff();else evOff()}});
+addEventListener('keydown',e=>{if(e.key==='Escape'){if(root.classList.contains('zm'))window.zoomOff();else if(root.classList.contains('g3'))window.g3Off();else evOff()}});
 
 /* 방문 안내 창. data-from / data-to(2026-12-31 꼴)가 붙은 줄은 그 기간에만 보인다(선물·행사 문구가 저절로 빠지게) */
 const ev=$('#ev'),EK=SITE.key+'_ev_off',day=new Date(Date.now()+9*36e5).toISOString().slice(0,10);
 function evOff(){if(ev)ev.classList.remove('on')}window.evOff=evOff;
 $$('[data-from],[data-to]').forEach(x=>{if((x.dataset.from&&day<x.dataset.from)||(x.dataset.to&&day>x.dataset.to))x.hidden=true});
 if(ev){let off='';try{off=localStorage.getItem(EK)||''}catch(_){}
-  const evOn=()=>{const r=$('#reg');if(!root.classList.contains('zm')&&(!r||r.getBoundingClientRect().top>innerHeight)&&!/^(INPUT|TEXTAREA|IFRAME)$/.test(document.activeElement.tagName))ev.classList.add('on')};
+  const evOn=()=>{const r=$('#reg');if(!root.classList.contains('zm')&&!root.classList.contains('g3')&&(!r||r.getBoundingClientRect().top>innerHeight)&&!/^(INPUT|TEXTAREA|IFRAME)$/.test(document.activeElement.tagName))ev.classList.add('on')};
   if(off!==day&&location.hash.length<2){if(innerWidth>=1200)setTimeout(evOn,2500);else{   /* 휴대폰은 첫 화면을 가리지 않게, 내리기 시작하면 한 번 */
     const go=()=>{if(scrollY<innerHeight*.18)return;removeEventListener('scroll',go);evOn()};addEventListener('scroll',go,{passive:true})}}
   $('#evC').onclick=evOff;$('#evN').onclick=()=>{try{localStorage.setItem(EK,day)}catch(_){}evOff()};
   $$('#ev a,.bar a').forEach(a=>a.addEventListener('click',evOff))}
 })();
 
-/* ===== 뒤로가기: 크게 보던 그림 닫기 → 보던 자리 → 맨 위 → 그다음에야 나가기 ===== */
+/* ===== 뒤로가기: 크게 보던 그림·3D 등록 창 닫기 → 보던 자리 → 맨 위 → 그다음에야 나가기 ===== */
 (function(){
 const H=history,soft=!matchMedia('(prefers-reduced-motion:reduce)').matches;let skip=false;const HASH=location.hash;
 const top=el=>Math.max(0,Math.round(el.getBoundingClientRect().top+scrollY-$('#top').offsetHeight));
@@ -765,11 +824,12 @@ addEventListener('scroll',()=>{const s=H.state;if(s&&s.base&&scrollY>innerHeight
 addEventListener('pagehide',keep);
 $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=$(a.getAttribute('href'));if(!t)return;e.preventDefault();keep();
   const y=top(t);H.pushState({ed:1,y},'');scrollTo({top:y,behavior:soft&&Math.abs(y-scrollY)<innerHeight*3?'smooth':'auto'})}));
-new MutationObserver(()=>{const on=root.classList.contains('zm'),s=H.state||{};
+new MutationObserver(()=>{const on=root.classList.contains('zm')||root.classList.contains('g3'),s=H.state||{};
   if(on&&!s.ov){keep();H.pushState({ed:1,ov:1},'')}else if(!on&&s.ov){skip=true;H.back()}}).observe(root,{attributes:true,attributeFilter:['class']});
 addEventListener('popstate',e=>{const s=e.state||{};if(skip){skip=false;return}
   if(s.ov){H.back();return}
   if(root.classList.contains('zm')){window.zoomOff();return}
+  if(root.classList.contains('g3')){window.g3Off();return}
   window.menuOff();scrollTo({top:s.y||0,behavior:'auto'})});
 })();
 
