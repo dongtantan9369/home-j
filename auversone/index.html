@@ -291,6 +291,7 @@ footer p+p{margin-top:5px}
   .band{margin-top:128px;padding-bottom:120px}
   .reel{height:calc(var(--u)*100);min-height:620px}
   .reel:after{inset:40% 0 0;background:linear-gradient(transparent,rgba(12,20,26,.72))}
+  .reel.on:after{background:linear-gradient(90deg,rgba(12,20,26,.52),rgba(12,20,26,0) 58%),linear-gradient(transparent,rgba(12,20,26,.72));-webkit-mask-image:linear-gradient(transparent,#000 30%);mask-image:linear-gradient(transparent,#000 30%)}
   .intro{bottom:44px}
   h1{font-size:72px;line-height:1.16}h1 small{font-size:26px;margin-bottom:8px}
   .intro p{font-size:21px}
@@ -371,12 +372,15 @@ footer p+p{margin-top:5px}
 <div class="hero">
   <div class="reel" id="reel">
     <picture><source media="(min-width:860px)" srcset="img/hero_pc.webp"><img src="img/hero_m.webp" alt="헤이리 오베르원 조감도(CG)" fetchpriority="high"></picture>
+    <video id="hv" muted playsinline preload="auto" aria-label="헤이리 오베르원 영상" tabindex="-1"></video>
+    <script>(function(v,n){if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&!(n&&n.saveData)){v.muted=true;v.autoplay=true;v.src=innerWidth>=860?"img/hero_pc.mp4":"img/hero_m.mp4"}})(document.getElementById('hv'),navigator.connection)</script>
+    <img id="still" alt="헤이리 오베르원 조감도(CG)"><i id="pg" aria-hidden="true"></i>
   </div>
   <div class="intro"><div class="wrap">
     <h1><small>헤이리 오베르원</small>십 년을 살아 보고<br>내 집을 준비합니다</h1>
     <p>파주 탄현 협동조합형 민간임대 아파트, <span style="white-space:nowrap">전용 59㎡·74㎡</span> <span style="white-space:nowrap">총 1,122세대(계획)</span></p>
-    <div class="acts"><a class="btn y hgo" href="#reg">방문 예약</a><a class="btn pill" href="https://home-j.com/auversone/3d/">3D로 단지 미리 보기</a></div>
-    <p class="cg">CG 조감도로 실제와 다릅니다. 조합원 모집 중이며 사업계획승인 전입니다.</p>
+    <div class="acts"><a class="btn y hgo" href="#reg">방문 예약</a><a class="btn pill" href="https://home-j.com/auversone/3d/">3D로 단지 미리 보기</a><button type="button" class="btn pill" id="again">영상 다시 보기</button></div>
+    <p class="cg">CG 조감도·영상으로 실제와 다릅니다. 조합원 모집 중이며 사업계획승인 전입니다. <span style="white-space:nowrap">항공 사진 © Esri, Maxar, Earthstar Geographics</span></p>
   </div></div>
 </div>
 
@@ -631,7 +635,7 @@ footer p+p{margin-top:5px}
 <script>
 /* 현장 홈페이지 공통 동작 (v2 방식). 현장마다 다른 값은 site.json 에서 온다(make.py 가 SITE 로 넣음) */
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],root=document.documentElement;
-const SITE={"key":"auversone","short":"오베르원","units":[{"name":"59A","desc":"전용 59.87㎡ · 410세대 · 4베이 판상형, 가장 많은 타입","iso":"iso59a.webp","plan":"plan59a.webp","spec":[["전용면적","59.87㎡","18.11평"],["공급면적","82.78㎡","25.04평"],["계약면적","138.91㎡",""],["세대수","410세대",""]]},{"name":"59B","desc":"전용 59.91㎡ · 202세대 · 타워형","iso":"iso59b.webp","plan":"plan59b.webp","spec":[["전용면적","59.91㎡","18.12평"],["공급면적","83.63㎡","25.30평"],["계약면적","139.79㎡",""],["세대수","202세대",""]]},{"name":"59C","desc":"전용 59.75㎡ · 156세대 · 타워형","iso":"iso59c.webp","plan":"plan59c.webp","spec":[["전용면적","59.75㎡","18.07평"],["공급면적","82.85㎡","25.06평"],["계약면적","138.87㎡",""],["세대수","156세대",""]]},{"name":"59D","desc":"전용 59.89㎡ · 184세대 · 3면 발코니 판상형","iso":"iso59d.webp","plan":"plan59d.webp","spec":[["전용면적","59.89㎡","18.12평"],["공급면적","82.95㎡","25.09평"],["계약면적","139.10㎡",""],["세대수","184세대",""]]},{"name":"74A","desc":"전용 74.92㎡ · 84세대 · 4베이 판상형","iso":"iso74a.webp","plan":"plan74a.webp","spec":[["전용면적","74.92㎡","22.66평"],["공급면적","102.61㎡","31.04평"],["계약면적","172.85㎡",""],["세대수","84세대",""]]},{"name":"74B","desc":"전용 74.93㎡ · 58세대 · 4베이 판상형","iso":"iso74b.webp","plan":"plan74b.webp","spec":[["전용면적","74.93㎡","22.67평"],["공급면적","103.00㎡","31.16평"],["계약면적","173.25㎡",""],["세대수","58세대",""]]},{"name":"74C","desc":"전용 74.95㎡ · 28세대 · 3면 발코니 판상형","iso":"iso74c.webp","plan":"plan74c.webp","spec":[["전용면적","74.95㎡","22.67평"],["공급면적","102.86㎡","31.12평"],["계약면적","173.13㎡",""],["세대수","28세대",""]]}],"hero":{"pc":"img/hero_pc.webp","m":"img/hero_m.webp","alt":"헤이리 오베르원 조감도(CG)"},"form":{"FORM_ID":"1FAIpQLSd_80SHWXUzmf_Jv7Cm8_k5ACy-u2F_JMDki0DdnDa4_qXfmA","entry":{"kind":"256423626","name":"2063327383","phone":"1789542036","gender":"29238059","birth":"1291865717","addr":"1002992092","type":"1360839910","intent":"1644185587","purpose":"548428097","memo":"1734339958","mkt":"489905474","src":"1484803782"},"sms_hook":"https://hook.eu1.make.com/5rye1t764050hxws5w8lhvmitsdizxcu"}};
+const SITE={"key":"auversone","short":"오베르원","units":[{"name":"59A","desc":"전용 59.87㎡ · 410세대 · 4베이 판상형, 가장 많은 타입","iso":"iso59a.webp","plan":"plan59a.webp","spec":[["전용면적","59.87㎡","18.11평"],["공급면적","82.78㎡","25.04평"],["계약면적","138.91㎡",""],["세대수","410세대",""]]},{"name":"59B","desc":"전용 59.91㎡ · 202세대 · 타워형","iso":"iso59b.webp","plan":"plan59b.webp","spec":[["전용면적","59.91㎡","18.12평"],["공급면적","83.63㎡","25.30평"],["계약면적","139.79㎡",""],["세대수","202세대",""]]},{"name":"59C","desc":"전용 59.75㎡ · 156세대 · 타워형","iso":"iso59c.webp","plan":"plan59c.webp","spec":[["전용면적","59.75㎡","18.07평"],["공급면적","82.85㎡","25.06평"],["계약면적","138.87㎡",""],["세대수","156세대",""]]},{"name":"59D","desc":"전용 59.89㎡ · 184세대 · 3면 발코니 판상형","iso":"iso59d.webp","plan":"plan59d.webp","spec":[["전용면적","59.89㎡","18.12평"],["공급면적","82.95㎡","25.09평"],["계약면적","139.10㎡",""],["세대수","184세대",""]]},{"name":"74A","desc":"전용 74.92㎡ · 84세대 · 4베이 판상형","iso":"iso74a.webp","plan":"plan74a.webp","spec":[["전용면적","74.92㎡","22.66평"],["공급면적","102.61㎡","31.04평"],["계약면적","172.85㎡",""],["세대수","84세대",""]]},{"name":"74B","desc":"전용 74.93㎡ · 58세대 · 4베이 판상형","iso":"iso74b.webp","plan":"plan74b.webp","spec":[["전용면적","74.93㎡","22.67평"],["공급면적","103.00㎡","31.16평"],["계약면적","173.25㎡",""],["세대수","58세대",""]]},{"name":"74C","desc":"전용 74.95㎡ · 28세대 · 3면 발코니 판상형","iso":"iso74c.webp","plan":"plan74c.webp","spec":[["전용면적","74.95㎡","22.67평"],["공급면적","102.86㎡","31.12평"],["계약면적","173.13㎡",""],["세대수","28세대",""]]}],"hero":{"pc":"img/hero_pc.webp","m":"img/hero_m.webp","video":"img/hero_pc.mp4","video_m":"img/hero_m.mp4","alt":"헤이리 오베르원 조감도(CG)"},"form":{"FORM_ID":"1FAIpQLSd_80SHWXUzmf_Jv7Cm8_k5ACy-u2F_JMDki0DdnDa4_qXfmA","entry":{"kind":"256423626","name":"2063327383","phone":"1789542036","gender":"29238059","birth":"1291865717","addr":"1002992092","type":"1360839910","intent":"1644185587","purpose":"548428097","memo":"1734339958","mkt":"489905474","src":"1484803782"},"sms_hook":"https://hook.eu1.make.com/5rye1t764050hxws5w8lhvmitsdizxcu"}};
 const GF=SITE.form||{},SMS_HOOK=GF.sms_hook||'';
 const press=(box,b)=>box.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
 
