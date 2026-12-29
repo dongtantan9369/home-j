@@ -553,7 +553,7 @@ footer p+p{margin-top:5px}
   <div class="v"><img src="img/m_dusk.webp" alt="해 질 무렵의 헤이리 오베르원 조감도(CG)" loading="lazy"></div>
   <div class="t"><div class="wrap">
     <h2>열두 개 동을<br><b>3D로 미리 둘러보세요</b></h2>
-    <p class="lead">단지를 돌려 보고, 동과 층, 호를 골라 창밖과 햇빛을 볼 수 있습니다. 성함과 휴대전화를 남기시면 바로 열려요.</p>
+    <p class="lead">단지를 돌려 보고, 동과 층, 호를 골라 창밖과 햇빛을 볼 수 있습니다. 성함과 휴대전화를 남기시면 문자로 주소를 보내 드려요.</p>
     <a class="btn" href="3d/" data-g3d>3D로 단지 미리 보기</a>
     <p class="cg">CG 조감도와 3D는 이해를 돕기 위해 만든 것으로 실제와 다릅니다.</p>
   </div></div>
@@ -679,17 +679,17 @@ footer p+p{margin-top:5px}
 
 <div id="g3" role="dialog" aria-modal="true" aria-labelledby="g3t"><div class="b">
   <button type="button" class="x" id="g3x">닫기</button>
-  <h2 id="g3t">3D 미리보기<br><b>등록하면 바로 열립니다</b></h2>
-  <p class="lead">성함과 휴대전화를 남겨 주시면 3D 미리보기가 바로 열립니다. 남겨 주신 번호로 담당자가 안내 연락을 드릴 수 있어요.</p>
+  <h2 id="g3t">3D 미리보기<br><b>문자로 보내 드립니다</b></h2>
+  <p class="lead">성함과 휴대전화를 남겨 주시면 3D 미리보기 주소를 문자로 바로 보내 드립니다. 남겨 주신 번호로 담당자가 안내 연락을 드릴 수 있어요.</p>
   <form id="g3f" novalidate>
     <label class="f" for="g3n">성함<i class="rq">필수</i><input id="g3n" type="text" autocomplete="name" placeholder="예) 홍길동"></label>
     <label class="f" for="g3p">휴대전화<i class="rq">필수</i><input id="g3p" type="tel" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000"></label>
     <label class="ok" for="g3a" id="g3k"><input type="checkbox" id="g3a"><span><b>[필수] 개인정보 수집·이용에 동의합니다</b></span></label>
-    <details class="more"><summary>내용 보기</summary><p>받는 것: 성함, 휴대전화<br>쓰는 곳: 3D 미리보기 제공과 상담 연락<br>보관: 상담 종료 후 3개월 이내 파기<br>받는 곳: 헤이리 오베르원 상담 담당자<br>동의를 거부하실 수 있으나, 거부하시면 3D 미리보기를 보실 수 없습니다.</p></details>
+    <details class="more"><summary>내용 보기</summary><p>받는 것: 성함, 휴대전화<br>쓰는 곳: 3D 미리보기 주소 문자 발송과 상담 연락<br>보관: 상담 종료 후 3개월 이내 파기<br>받는 곳: 헤이리 오베르원 상담 담당자<br>동의를 거부하실 수 있으나, 거부하시면 3D 미리보기 주소를 받으실 수 없습니다.</p></details>
     <p class="msg" id="g3m" role="alert"></p>
-    <button class="go" id="g3b">등록하고 3D 보기</button>
+    <button class="go" id="g3b">문자로 3D 주소 받기</button>
   </form>
-  <p class="note">한 번 등록하시면 이 휴대폰·컴퓨터에서는 다시 묻지 않습니다.</p>
+  <p class="note">문자에 있는 주소를 누르면 3D 미리보기가 열립니다. 번호를 정확히 적어 주세요.</p>
 </div></div>
 
 <div id="yt" role="dialog" aria-modal="true" aria-label="영상 보기"><div class="f"></div><button type="button">닫기</button></div>
@@ -702,8 +702,8 @@ const SITE={"key":"auversone","short":"오베르원","units":[{"name":"59A","des
 const GF=SITE.form||{},SMS_HOOK=GF.sms_hook||'';
 const press=(box,b)=>box.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
 const telFmt=e=>{const n=e.target.value.replace(/\D/g,'').slice(0,11);e.target.value=n.length<4?n:n.length<8?n.slice(0,3)+'-'+n.slice(3):n.slice(0,3)+'-'+n.slice(3,-4)+'-'+n.slice(-4)};
-/* 3D 미리보기를 열어도 되는 브라우저 표시. 3D 페이지(틀.html 맨 위)가 같은 이름을 본다 */
-const G3K=SITE.key+'_3d_ok',g3ok=()=>{try{return localStorage.getItem(G3K)==='1'}catch(_){return false}},g3set=()=>{try{localStorage.setItem(G3K,'1');return true}catch(_){return false}};
+/* 3D 미리보기를 열어도 되는 브라우저 표시. 문자로 받은 주소로 3D 를 한 번 연 브라우저에만 3D 페이지(틀.html 맨 위)가 남긴다. 여기서는 읽기만 한다 */
+const G3K=SITE.key+'_3d_sms',g3ok=()=>{try{return localStorage.getItem(G3K)==='1'}catch(_){return false}};
 
 /* ===== 신청 보내기: 구글폼(명단 시트) + 담당자 문자 ===== */
 function sendToGoogle(d){return new Promise(res=>{
@@ -721,7 +721,7 @@ function smsText(d){
   let s=head+(ty&&bytes(ty)<=room?' / '+ty:'')+tail;while(bytes(s)>90)s=s.slice(0,-1);return s}
 /* 실패해도 신청에는 영향 없음 */
 function notifySms(d){if(!GF.FORM_ID||!SMS_HOOK)return;try{
-  fetch(SMS_HOOK,{method:'POST',mode:'no-cors',keepalive:true,body:new URLSearchParams({site:SITE.key,text:smsText(d),name:d.name,type:d.type,phone:d.phone,kind:d.hk||d.kind})}).catch(()=>{})}catch(_){}}
+  fetch(SMS_HOOK,{method:'POST',mode:'no-cors',keepalive:true,body:new URLSearchParams(Object.assign({site:SITE.key,text:smsText(d),name:d.name,type:d.type,phone:d.phone,kind:d.hk||d.kind},d.to?{to:d.to}:{}))}).catch(()=>{})}catch(_){}}
 
 /* ===== 타입(평면) 고르기 ===== */
 (function(){const U=SITE.units||[],box=$('#uPick');if(!box||!U.length)return;
@@ -740,7 +740,7 @@ function notifySms(d){if(!GF.FORM_ID||!SMS_HOOK)return;try{
 (function(){const f=$('#f');if(!f)return;
   const KEY=SITE.key+(GF.FORM_ID?'_reg_v2':'_reg_test');let mine=null;try{mine=JSON.parse(localStorage.getItem(KEY)||'null')}catch(_){}
   const say=(t,ok)=>{const m=$('#fm');m.classList.toggle('yes',!!ok);m.textContent=t},TEST=GF.FORM_ID?'':' (시험 화면이라 실제로 접수되지는 않았습니다)';
-  if(mine&&mine.phone){say('이미 신청하셨습니다. 내용을 고치시려면 다시 적어 주세요.');g3set()}   /* 방문·상담을 신청한 분은 3D 도 다시 묻지 않는다 */
+  if(mine&&mine.phone)say('이미 신청하셨습니다. 내용을 고치시려면 다시 적어 주세요.');
   $('#fp').oninput=telFmt;
   const bd=$('#fbd');if(bd)bd.oninput=e=>{e.target.value=e.target.value.replace(/\D/g,'').slice(0,6)};
   /* 방문 날짜: 오늘부터 여드레(오후 4시가 넘으면 내일부터). 고르지 않으면 상담 신청 */
@@ -765,15 +765,16 @@ function notifySms(d){if(!GF.FORM_ID||!SMS_HOOK)return;try{
     d.again=!!(mine&&mine.phone===d.phone);d.kind=(vd?'방문예약':'상담신청')+(d.again?'(정정)':'');d.src=new URLSearchParams(location.search).get('from')||'';
     b.disabled=true;b.textContent='신청하고 있습니다';say('');
     notifySms(d);await sendToGoogle(d);
-    b.disabled=false;b.textContent=label;mine=d;try{localStorage.setItem(KEY,JSON.stringify(d))}catch(_){}g3set();
+    b.disabled=false;b.textContent=label;mine=d;try{localStorage.setItem(KEY,JSON.stringify(d))}catch(_){}
     say((d.again?'고친 내용으로 다시 접수되었습니다.':d.name+'님, '+(vd?d.visit+' 방문 예약이 접수되었습니다. 담당자가 확인 전화를 드리겠습니다.':'상담 신청이 접수되었습니다. 담당자가 곧 전화드리겠습니다.'))+TEST,true);
     $('#fm').scrollIntoView({block:'center',behavior:'smooth'})};
   $('#fa').onchange=()=>{$('#okb').classList.remove('need')};
 })();
 
-/* ===== 3D 미리보기 등록 창: 성함·휴대전화·동의를 남긴 분만 3D 가 열린다 =====
-   page.html 에 #g3 창과 data-g3d 가 붙은 3D 단추가 있을 때만 움직인다. 한 번 등록한 브라우저는 다시 묻지 않는다.
-   3D 주소를 바로 연 사람은 3D 페이지가 ?open=3d 를 붙여 이리로 돌려보낸다. 명단에는 등록구분 "3D 미리보기"로 들어간다. */
+/* ===== 3D 미리보기 등록 창: 성함·휴대전화·동의를 남기면 3D 주소를 문자로 보낸다. 화면에서는 열지 않는다 =====
+   page.html 에 #g3 창과 data-g3d 가 붙은 3D 단추가 있을 때만 움직인다. 문자 속 주소로 3D 를 한 번 연 브라우저는 다시 묻지 않는다.
+   3D 주소를 바로 연 사람은 3D 페이지가 ?open=3d 를 붙여 이리로 돌려보낸다. 명단에는 등록구분 "3D 미리보기"로 들어간다.
+   문자는 메이크가 보낸다(kind=site3d, to=손님 번호). 문자 속 주소의 ?k= 값은 3D 페이지 맨 위의 값과 짝이다. */
 (function(){const g=$('#g3'),f=$('#g3f'),links=$$('a[data-g3d]');if(!g||!f)return;
   const Q=new URLSearchParams(location.search),came=Q.get('open')==='3d',TEST=GF.FORM_ID?'':' (시험 화면이라 실제로 접수되지는 않았습니다)';
   let url=links[0]?links[0].href:'',last=null;
@@ -786,15 +787,19 @@ function notifySms(d){if(!GF.FORM_ID||!SMS_HOOK)return;try{
   $('#g3a').onchange=()=>$('#g3k').classList.remove('need');
   f.onsubmit=async e=>{e.preventDefault();const b=$('#g3b');if(b.disabled)return;const label=b.textContent;
     /* 문자 알림에는 "3D" 글자를 넣지 않는다(담당자 휴대폰의 키워드 규칙이 알림을 다시 잡는 일이 있었다) */
-    const d={name:$('#g3n').value.trim(),phone:$('#g3p').value.trim(),gender:'',birth:'',addr:'',type:'',intent:'',purpose:'',memo:'',mkt:'미동의',kind:'3D 미리보기',hk:'단지 미리보기',vsms:'단지 미리보기',src:Q.get('from')||(came?'3d':'')};
+    const d={name:$('#g3n').value.trim(),phone:$('#g3p').value.trim(),gender:'',birth:'',addr:'',type:'',intent:'',purpose:'',memo:'',mkt:'미동의',kind:'3D 미리보기',hk:'site3d',vsms:'단지 미리보기',src:Q.get('from')||(came?'3d':'')};
     if(d.name.length<2){say('성함을 적어 주세요.');$('#g3n').focus();return}
     if(!/^01[016789]-\d{3,4}-\d{4}$/.test(d.phone)){say('휴대전화 번호를 다시 확인해 주세요.');$('#g3p').focus();return}
-    if(!$('#g3a').checked){say('개인정보 수집·이용에 동의해 주세요. 동의하셔야 3D 미리보기가 열립니다.');const k=$('#g3k');k.classList.remove('need');void k.offsetWidth;k.classList.add('need');return}
-    b.disabled=true;b.textContent='등록하고 있습니다';say('');
+    if(!$('#g3a').checked){say('개인정보 수집·이용에 동의해 주세요. 동의하셔야 문자를 보내 드릴 수 있습니다.');const k=$('#g3k');k.classList.remove('need');void k.offsetWidth;k.classList.add('need');return}
+    /* 같은 번호로는 90초 안에 다시 보내지 않는다 */
+    const RK=SITE.key+'_3d_sent';let sent={};try{sent=JSON.parse(localStorage.getItem(RK)||'{}')}catch(_){}
+    if(sent[d.phone]&&Date.now()-sent[d.phone]<9e4){say('조금 전에 '+d.phone+' 번호로 문자를 보냈습니다. 문자가 안 오면 1~2분 뒤에 다시 눌러 주세요.',true);return}
+    d.to=d.phone.replace(/\D/g,'');
+    b.disabled=true;b.textContent='문자를 보내고 있습니다';say('');
     notifySms(d);await sendToGoogle(d);
-    const kept=g3set();say(d.name+'님, 등록되었습니다. 3D 미리보기를 엽니다.'+TEST,true);
-    /* 표시를 남기지 못하는 브라우저면 10분 동안만 통하는 표를 주소에 붙여 보낸다 */
-    setTimeout(()=>{b.disabled=false;b.textContent=label;if(url)location.href=url+(kept?'':(url.indexOf('?')<0?'?':'&')+'t='+Date.now().toString(36))},700)};
+    sent={[d.phone]:Date.now()};try{localStorage.setItem(RK,JSON.stringify(sent))}catch(_){}
+    b.disabled=false;b.textContent=label;
+    say(d.name+'님, '+d.phone+' 번호로 문자를 보냈습니다. 문자에 있는 주소를 누르면 3D 미리보기가 열립니다.'+TEST,true)};
   addEventListener('pageshow',e=>{if(e.persisted&&root.classList.contains('g3')){f.reset();say('');window.g3Off()}});
   if(came){Q.delete('open');const r=Q.toString();history.replaceState(history.state,'',location.pathname+(r?'?'+r:''));
     if(g3ok()&&url)location.replace(url);else addEventListener('load',()=>setTimeout(()=>open(null),300))}
