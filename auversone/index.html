@@ -303,9 +303,17 @@ footer p+p{margin-top:5px}
 #g3 .x{position:absolute;right:4px;top:4px;min-height:48px;padding:0 16px;border:0;background:none;color:var(--sub);font-size:15.5px;font-weight:600;cursor:pointer}
 [hidden]{display:none!important}
 
-/* 나타나기 */
-.js .see{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s cubic-bezier(.2,.7,.2,1)}
+/* 나타나기: app.js 가 제목·본문·목록(.see)과 사진(.seep), 넓은 띠 사진(.zo)에 붙이고 끝나면 뗀다 */
+.js .see{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s cubic-bezier(.2,.7,.2,1)}
+.js .see.seep{transform:translateY(20px) scale(.965);transition:opacity .8s,transform .95s cubic-bezier(.2,.7,.2,1)}
 .js .see.in{opacity:1;transform:none}
+.js .see.zo{opacity:1;transform:none}
+.js .zo .v>img{transform:scale(1.09);transition:transform 1.9s cubic-bezier(.2,.6,.2,1)}
+.js .zo.in .v>img{transform:none}
+/* 첫 화면 글: 열릴 때 차례로 올라온다 */
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.js .intro h1,.js .intro h1+p,.js .intro .acts{animation:rise .9s cubic-bezier(.2,.7,.2,1) .15s both}
+.js .intro h1+p{animation-delay:.3s}.js .intro .acts{animation-delay:.45s}
 
 @media (min-width:860px){
   :root{--hh:76px}
@@ -384,7 +392,7 @@ footer p+p{margin-top:5px}
 /* PC에서 오른쪽에 떠 있는 단추가 글을 가리지 않게 */
 @media (min-width:860px) and (max-width:1479px){.wrap{padding-right:136px}}
 @media (max-width:379px){body{font-size:16.5px}h1{font-size:30px}h2{font-size:27px}.why strong{min-width:98px;font-size:33px}.bar>*{font-size:16px}.pick.day small{font-size:12.5px}.facts dd{font-size:19px}.plist b{font-size:20px}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .see{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .see,.js .see.seep,.js .zo .v>img{opacity:1;transform:none}}
 
 </style>
 </head>
@@ -581,14 +589,14 @@ footer p+p{margin-top:5px}
   <div class="lgrid">
     <div class="map"><img src="img/m_map_wide.webp" data-big="img/map_wide.webp" width="934" height="1001" loading="lazy" alt="파주시 넓은 약도와 현장 위치"></div>
     <ul class="near">
-      <li><span>탄현초등학교<small>단지와 맞닿아</small></span><b>바로 옆</b></li>
-      <li><span>탄현중학교<small>걸어서 다닐 거리</small></span><b>500m쯤</b></li>
-      <li><span>헤이리 예술마을<small>차로, 막히지 않을 때</small></span><b>10분 안쪽</b></li>
-      <li><span>프로방스마을<small>차로, 막히지 않을 때</small></span><b>10분 안쪽</b></li>
-      <li><span>GTX-A 운정중앙역<small>차로, 막히지 않을 때</small></span><b>10분대</b></li>
+      <li><span>탄현초등학교</span><b>바로 옆</b></li>
+      <li><span>탄현중학교</span><b>500m쯤</b></li>
+      <li><span>헤이리 예술마을</span><b>10분 안쪽</b></li>
+      <li><span>프로방스마을</span><b>10분 안쪽</b></li>
+      <li><span>GTX-A 운정중앙역</span><b>10분대</b></li>
     </ul>
   </div>
-  <p class="note">거리와 시간은 지도로 잰 어림값이며, 출퇴근 시간에는 더 걸립니다. GTX-A 운정중앙~서울역은 운행 중입니다(2024년 12월 개통). 단지에서 운정중앙역까지는 약 11km입니다. 단지와 운정중앙역을 잇는 셔틀버스는 운행 계획 단계입니다(현장 자료). 현장 자료의 약도이며, 지도 속 3호선과 '형성'으로 적힌 곳은 계획이고 확정된 것이 아닙니다.</p>
+  <p class="note">시간은 차로 이동 기준 어림값이며, 약도 속 3호선과 '형성' 표시는 계획입니다.</p>
   <h2 class="s see">파주에서<br><b>달라지고 있는 것</b></h2>
   <ul class="vis">
     <li><em class="tag">운행 중</em><b>GTX-A 운정중앙~서울역</b><p>2024년 12월 28일 개통했습니다. 삼성역 무정차 연결은 2027년 상반기 목표입니다.</p></li>
@@ -598,7 +606,6 @@ footer p+p{margin-top:5px}
     <li><em class="tag t3">계획 단계</em><b>지하철 3호선 파주 연장</b><p>2026년 12월 제5차 국가철도망 구축계획(안)에 담겼습니다. 확정 고시 전입니다.</p></li>
     <li><em class="tag t3">계획</em><b>2040 파주 도시기본계획</b><p>2026년 6월 경기도 승인. 계획인구 76만 명입니다.</p></li>
   </ul>
-  <p class="note">위 일정은 2026년 12월 공개 발표·보도 기준이고, 바뀌거나 늦어질 수 있습니다. 단지 입주 목표(2030년)보다 늦는 계획도 있습니다.</p>
 </div></section>
 
 <section id="deal"><div class="wrap dgrid">
@@ -801,7 +808,13 @@ $('#mb').onclick=()=>mo(!root.classList.contains('mo'));$$('.tabs a').forEach(a=
 document.addEventListener('click',e=>{if(!e.target.closest('#top'))mo(false)});window.menuOff=()=>mo(false);
 const links=$$('.tabs a').filter(a=>$(a.hash)),spy=()=>{let c=null;links.forEach(a=>{if($(a.hash).getBoundingClientRect().top<innerHeight*.4)c=a});links.forEach(a=>a.classList.toggle('on',a===c))};
 addEventListener('scroll',spy,{passive:true});spy();
-const eye=new IntersectionObserver(L=>L.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');eye.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});$$('.see').forEach(e=>eye.observe(e));
+/* 나타나기: 제목·본문·목록·사진이 화면에 들어올 때 한 번씩 아래에서 올라온다. 같이 들어온 것은 차례로.
+   끝나면 표시를 떼어 원래 움직임(누름 효과 등)을 돌려준다. 움직임 줄이기를 켠 기기에서는 하지 않는다 */
+if(!CALM){$$('main section h2,main section .lead,.facts>div,.tbl,.why li,.pts li,.rules li,.tl li,.plist li,.near li,.vis li,.chips,.faq details,.clips li,.place,.rooms,.uhead,.spec,.sea .btn').forEach(e=>e.classList.add('see'));
+  $$('.pic,.map,.shot,.rowh figure').forEach(e=>e.classList.add('see','seep'));$$('.sea').forEach(e=>e.classList.add('see','zo'))}
+const eye=new IntersectionObserver(L=>{let i=0;L.forEach(e=>{if(!e.isIntersecting)return;const t=e.target,zo=t.classList.contains('zo'),d=zo?0:Math.min(i++,6)*80;
+  t.style.transitionDelay=d+'ms';t.classList.add('in');eye.unobserve(t);
+  setTimeout(()=>{t.classList.remove('see','seep','zo','in');t.style.transitionDelay=''},d+(zo?2000:1200))})},{rootMargin:'0px 0px -6% 0px'});$$('.see').forEach(e=>eye.observe(e));
 const atop=()=>root.classList.toggle('atop',scrollY<50);addEventListener('scroll',atop,{passive:true});atop();
 
 /* 첫 화면 영상(site.json 의 hero.video 가 있을 때만): 첫 사진 → 영상(소리 없이 바로) → 끝나면 마무리 사진 */
