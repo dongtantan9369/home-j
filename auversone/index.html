@@ -41,6 +41,22 @@ h2.s{margin-top:52px;font-size:24px}
 .tag.t2{color:#8a5a12}.tag.t3{color:#667079}
 .band{background:var(--mist);margin-top:68px;padding-bottom:62px}
 
+/* 영상 칸: 누르면 화면 가득 유튜브 재생 창(#yt). data-open 시각 전에는 "공개 예정"으로만 보인다 */
+.clips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:26px}
+.clips a{position:relative;display:block;aspect-ratio:9/16;overflow:hidden;border-radius:2px;background:#10181d}
+.clips img{width:100%;height:100%;object-fit:cover}
+.clips i{position:absolute;left:50%;top:50%;width:62px;height:62px;margin:-31px 0 0 -31px;border-radius:50%;background:rgba(10,16,20,.62);box-shadow:0 0 0 2px rgba(255,255,255,.9) inset}
+.clips i::after{content:"";position:absolute;left:25px;top:19px;border:12px solid transparent;border-left:19px solid #fff;border-right:0}
+.clips em{display:none;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:7px 14px;border-radius:2px;background:#fff;color:var(--ink);font-style:normal;font-weight:700;font-size:15.5px;white-space:nowrap}
+.clips .soon{cursor:default}.clips .soon img{filter:brightness(.5)}.clips .soon i{display:none}.clips .soon em{display:block}
+.clips b{display:block;margin-top:11px;font-size:17px;line-height:1.4;letter-spacing:-.03em}
+.clips small{display:block;margin-top:2px;font-size:14.5px;color:var(--sub)}
+#yt{position:fixed;z-index:65;inset:0;display:none;align-items:center;justify-content:center;padding:54px 14px 16px;background:rgba(8,12,15,.94)}
+.yt #yt{display:flex}.yt .bar{visibility:hidden}
+#yt .f{height:min(100%,calc((100vw - 28px)*16/9));aspect-ratio:9/16;background:#000}
+#yt iframe{display:block;width:100%;height:100%;border:0}
+#yt button{position:absolute;right:4px;top:3px;min-height:48px;padding:0 18px;border:0;background:none;color:#fff;font-size:16px;font-weight:600;cursor:pointer}
+
 /* 머리 */
 #top{position:fixed;z-index:40;left:0;right:0;top:0;height:var(--hh);background:#fff;border-bottom:1px solid var(--line)}
 #top .in{height:100%;max-width:1360px;margin:0 auto;padding:0 10px 0 20px;display:flex;align-items:center;justify-content:space-between}
@@ -356,6 +372,7 @@ footer p+p{margin-top:5px}
   #ev h2{font-size:29px}
   #g3 .b{padding:36px 36px 28px}#g3 h2{font-size:29px}
 }
+@media (min-width:860px){.clips{grid-template-columns:repeat(auto-fill,minmax(0,280px));gap:28px;margin-top:44px}.clips b{font-size:19px}}
 @media (min-width:1200px){
   #mb{display:none}
   .tabs a{display:flex;align-items:center;height:var(--hh);padding:0 15px;font-size:17px;font-weight:600;white-space:nowrap}
@@ -375,7 +392,7 @@ footer p+p{margin-top:5px}
 <header id="top"><div class="in">
   <a class="logo" href="#home0">헤이리 <b>오베르원</b></a>
   <nav class="tabs" id="nav" aria-label="메뉴"><ul>
-    <li><a href="#about">사업안내</a></li><li><a href="#way">가입안내</a></li><li><a href="#steps">진행상황</a></li><li><a href="#price">임대보증금</a></li><li><a href="#home">평면</a></li><li><a href="#site">단지</a></li><li><a href="#place">위치</a></li><li><a href="#reg">방문예약</a></li>
+    <li><a href="#about">사업안내</a></li><li><a href="#way">가입안내</a></li><li><a href="#steps">진행상황</a></li><li><a href="#price">임대보증금</a></li><li><a href="#home">평면</a></li><li><a href="#site">단지</a></li><li><a href="#clip">영상</a></li><li><a href="#place">위치</a></li><li><a href="#reg">방문예약</a></li>
   </ul></nav>
   <a class="tel num" href="tel:01044656574"><small>상담 문의</small> 010-4465-6574</a>
   <button type="button" id="mb" aria-label="메뉴" aria-expanded="false" aria-controls="nav"><i></i><i></i><i></i></button>
@@ -534,6 +551,16 @@ footer p+p{margin-top:5px}
   </div></div>
 </section>
 
+<section id="clip"><div class="wrap">
+  <h2 class="see">영상으로<br><b>먼저 만나 보세요</b></h2>
+  <p class="lead">누르면 이 자리에서 바로 볼 수 있습니다.</p>
+  <ul class="clips">
+    <li><a href="https://www.youtube.com/shorts/RQ05qX8UFhQ" target="_blank" rel="noopener" data-yt="RQ05qX8UFhQ" aria-label="영상 보기: 계약 전에 물어볼 3가지"><img src="img/clip_dlg.webp" alt="" width="540" height="960" loading="lazy"><i aria-hidden="true"></i></a><b>계약 전에 물어볼 3가지</b><small>1분 · 대화로 풀어 본 영상</small></li>
+    <li><a href="https://www.youtube.com/shorts/eLveC_jxqR0" target="_blank" rel="noopener" data-yt="eLveC_jxqR0" data-open="2026-12-31T15:10:00+09:00" aria-label="영상 보기: 29초로 보는 헤이리 오베르원"><img src="img/clip_meta.webp" alt="" width="540" height="960" loading="lazy"><i aria-hidden="true"></i><em>12월 31일 공개</em></a><b>29초로 보는 헤이리 오베르원</b><small>29초 · 한눈에 보는 소개</small></li>
+  </ul>
+  <p class="note">유튜브 채널 '담백한 부동산'에 올린 영상입니다. 영상 속 CG는 이해를 돕기 위한 것으로 실제와 다릅니다.</p>
+</div></section>
+
 <section id="lounge"><div class="wrap">
   <div class="hdr"><h2 class="see">지하 1층에는<br><b>클럽 오베르</b></h2><div class="arr" data-for="club"><button type="button" aria-label="앞 사진"></button><button type="button" aria-label="다음 사진"></button></div></div>
   <div class="rowh units" id="club" tabindex="0" aria-label="커뮤니티 이미지 컷">
@@ -658,6 +685,7 @@ footer p+p{margin-top:5px}
   <p class="note">한 번 등록하시면 이 휴대폰·컴퓨터에서는 다시 묻지 않습니다.</p>
 </div></div>
 
+<div id="yt" role="dialog" aria-modal="true" aria-label="영상 보기"><div class="f"></div><button type="button">닫기</button></div>
 <div id="zoom" role="dialog" aria-label="그림 크게 보기"><img alt=""><button type="button">닫기</button></div>
 <iframe name="gf_target" id="gf_target" hidden title="신청 보내기"></iframe>
 <script>
@@ -796,14 +824,22 @@ const zm=$('#zoom');if(zm){const zi=zm.querySelector('img');
   window.zoomOff=()=>{root.classList.remove('zm');zi.removeAttribute('src')};
   document.addEventListener('click',e=>{const t=e.target.closest('[data-big]');if(!t)return;zi.src=t.dataset.big||t.currentSrc||t.src;zi.alt=t.alt||'';root.classList.add('zm');zm.scrollTop=0;evOff();zm.querySelector('button').focus()});
   zm.querySelector('button').onclick=zoomOff;zm.addEventListener('click',e=>{if(e.target===zm)zoomOff()})}
-addEventListener('keydown',e=>{if(e.key==='Escape'){if(root.classList.contains('zm'))window.zoomOff();else if(root.classList.contains('g3'))window.g3Off();else evOff()}});
+/* 영상 보기: .clips 의 data-yt 를 누르면 화면 가득 유튜브 재생 창. 닫으면 재생도 멈춘다(iframe 을 지움) */
+const yt=$('#yt');if(yt){const box=yt.querySelector('.f');let from=null;
+  window.ytOff=()=>{root.classList.remove('yt');box.innerHTML='';if(from)from.focus();from=null};
+  $$('.clips a[data-yt]').forEach(a=>{if(a.dataset.open&&Date.now()<Date.parse(a.dataset.open)){a.classList.add('soon');a.removeAttribute('href');a.setAttribute('aria-disabled','true')}
+    a.addEventListener('click',e=>{e.preventDefault();if(a.classList.contains('soon'))return;from=a;window.evOff&&window.evOff();
+      box.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+a.dataset.yt+'?autoplay=1&playsinline=1&rel=0" title="'+(a.getAttribute('aria-label')||'영상')+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';
+      root.classList.add('yt');yt.querySelector('button').focus()})});
+  yt.querySelector('button').onclick=window.ytOff;yt.addEventListener('click',e=>{if(e.target===yt)window.ytOff()})}
+addEventListener('keydown',e=>{if(e.key==='Escape'){if(root.classList.contains('yt'))window.ytOff();else if(root.classList.contains('zm'))window.zoomOff();else if(root.classList.contains('g3'))window.g3Off();else evOff()}});
 
 /* 방문 안내 창. data-from / data-to(2026-12-31 꼴)가 붙은 줄은 그 기간에만 보인다(선물·행사 문구가 저절로 빠지게) */
 const ev=$('#ev'),EK=SITE.key+'_ev_off',day=new Date(Date.now()+9*36e5).toISOString().slice(0,10);
 function evOff(){if(ev)ev.classList.remove('on')}window.evOff=evOff;
 $$('[data-from],[data-to]').forEach(x=>{if((x.dataset.from&&day<x.dataset.from)||(x.dataset.to&&day>x.dataset.to))x.hidden=true});
 if(ev){let off='';try{off=localStorage.getItem(EK)||''}catch(_){}
-  const evOn=()=>{const r=$('#reg');if(!root.classList.contains('zm')&&!root.classList.contains('g3')&&(!r||r.getBoundingClientRect().top>innerHeight)&&!/^(INPUT|TEXTAREA|IFRAME)$/.test(document.activeElement.tagName))ev.classList.add('on')};
+  const evOn=()=>{const r=$('#reg');if(!root.classList.contains('yt')&&!root.classList.contains('zm')&&!root.classList.contains('g3')&&(!r||r.getBoundingClientRect().top>innerHeight)&&!/^(INPUT|TEXTAREA|IFRAME)$/.test(document.activeElement.tagName))ev.classList.add('on')};
   if(off!==day&&location.hash.length<2){if(innerWidth>=1200)setTimeout(evOn,2500);else{   /* 휴대폰은 첫 화면을 가리지 않게, 내리기 시작하면 한 번 */
     const go=()=>{if(scrollY<innerHeight*.18)return;removeEventListener('scroll',go);evOn()};addEventListener('scroll',go,{passive:true})}}
   $('#evC').onclick=evOff;$('#evN').onclick=()=>{try{localStorage.setItem(EK,day)}catch(_){}evOff()};
@@ -825,10 +861,11 @@ addEventListener('scroll',()=>{const s=H.state;if(s&&s.base&&scrollY>innerHeight
 addEventListener('pagehide',keep);
 $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=$(a.getAttribute('href'));if(!t)return;e.preventDefault();keep();
   const y=top(t);H.pushState({ed:1,y},'');scrollTo({top:y,behavior:soft&&Math.abs(y-scrollY)<innerHeight*3?'smooth':'auto'})}));
-new MutationObserver(()=>{const on=root.classList.contains('zm')||root.classList.contains('g3'),s=H.state||{};
+new MutationObserver(()=>{const on=root.classList.contains('yt')||root.classList.contains('zm')||root.classList.contains('g3'),s=H.state||{};
   if(on&&!s.ov){keep();H.pushState({ed:1,ov:1},'')}else if(!on&&s.ov){skip=true;H.back()}}).observe(root,{attributes:true,attributeFilter:['class']});
 addEventListener('popstate',e=>{const s=e.state||{};if(skip){skip=false;return}
   if(s.ov){H.back();return}
+  if(root.classList.contains('yt')){window.ytOff();return}
   if(root.classList.contains('zm')){window.zoomOff();return}
   if(root.classList.contains('g3')){window.g3Off();return}
   window.menuOff();scrollTo({top:s.y||0,behavior:'auto'})});
