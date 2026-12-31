@@ -51,9 +51,12 @@ h2.s{margin-top:52px;font-size:24px}
 .clips .soon{cursor:default}.clips .soon img{filter:brightness(.5)}.clips .soon i{display:none}.clips .soon em{display:block}
 .clips b{display:block;margin-top:11px;font-size:17px;line-height:1.4;letter-spacing:-.03em}
 .clips small{display:block;margin-top:2px;font-size:14.5px;color:var(--sub)}
+.clips .wide{grid-column:1/-1}
+.clips .wide a{aspect-ratio:16/9}
 #yt{position:fixed;z-index:65;inset:0;display:none;align-items:center;justify-content:center;padding:54px 14px 16px;background:rgba(8,12,15,.94)}
 .yt #yt{display:flex}.yt .bar{visibility:hidden}
 #yt .f{height:min(100%,calc((100vw - 28px)*16/9));aspect-ratio:9/16;background:#000}
+#yt .f.w{height:auto;width:min(100%,calc((100vh - 70px)*16/9));aspect-ratio:16/9}
 #yt iframe{display:block;width:100%;height:100%;border:0}
 #yt button{position:absolute;right:4px;top:3px;min-height:48px;padding:0 18px;border:0;background:none;color:#fff;font-size:16px;font-weight:600;cursor:pointer}
 
@@ -380,7 +383,8 @@ footer p+p{margin-top:5px}
   #ev h2{font-size:29px}
   #g3 .b{padding:36px 36px 28px}#g3 h2{font-size:29px}
 }
-@media (min-width:860px){.clips{grid-template-columns:repeat(auto-fill,minmax(0,280px));gap:28px;margin-top:44px}.clips b{font-size:19px}}
+@media (min-width:860px){.clips{grid-template-columns:repeat(auto-fill,minmax(0,280px));gap:28px;margin-top:44px}.clips b{font-size:19px}
+.clips .wide{max-width:588px}}
 @media (min-width:1200px){
   #mb{display:none}
   .tabs a{display:flex;align-items:center;height:var(--hh);padding:0 15px;font-size:17px;font-weight:600;white-space:nowrap}
@@ -563,6 +567,7 @@ footer p+p{margin-top:5px}
   <h2 class="see">영상으로<br><b>먼저 만나 보세요</b></h2>
   <p class="lead">누르면 이 자리에서 바로 볼 수 있습니다.</p>
   <ul class="clips">
+    <li class="wide"><a href="https://youtu.be/C2A4ioISIsI" target="_blank" rel="noopener" data-yt="C2A4ioISIsI" data-wide aria-label="영상 보기: 운정 전세는 3억, 여기는 2억 3천만 원대"><img src="img/clip_long.webp" alt="" width="960" height="540" loading="lazy"><i aria-hidden="true"></i></a><b>운정 전세는 3억, 여기는 2억 3천만 원대</b><small>7분 39초 · 모집공고를 끝까지 읽고 정리한 영상</small></li>
     <li><a href="https://www.youtube.com/shorts/RQ05qX8UFhQ" target="_blank" rel="noopener" data-yt="RQ05qX8UFhQ" aria-label="영상 보기: 계약 전에 물어볼 3가지"><img src="img/clip_dlg.webp" alt="" width="540" height="960" loading="lazy"><i aria-hidden="true"></i></a><b>계약 전에 물어볼 3가지</b><small>1분 · 대화로 풀어 본 영상</small></li>
     <li><a href="https://www.youtube.com/shorts/eLveC_jxqR0" target="_blank" rel="noopener" data-yt="eLveC_jxqR0" data-open="2026-12-31T15:10:00+09:00" aria-label="영상 보기: 29초로 보는 헤이리 오베르원"><img src="img/clip_meta.webp" alt="" width="540" height="960" loading="lazy"><i aria-hidden="true"></i><em>12월 31일 공개</em></a><b>29초로 보는 헤이리 오베르원</b><small>29초 · 한눈에 보는 소개</small></li>
   </ul>
@@ -847,6 +852,7 @@ const yt=$('#yt');if(yt){const box=yt.querySelector('.f');let from=null;
   window.ytOff=()=>{root.classList.remove('yt');box.innerHTML='';if(from)from.focus();from=null};
   $$('.clips a[data-yt]').forEach(a=>{if(a.dataset.open&&Date.now()<Date.parse(a.dataset.open)){a.classList.add('soon');a.removeAttribute('href');a.setAttribute('aria-disabled','true')}
     a.addEventListener('click',e=>{e.preventDefault();if(a.classList.contains('soon'))return;from=a;window.evOff&&window.evOff();
+      box.classList.toggle('w',a.dataset.wide!==undefined);
       box.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+a.dataset.yt+'?autoplay=1&playsinline=1&rel=0" title="'+(a.getAttribute('aria-label')||'영상')+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';
       root.classList.add('yt');yt.querySelector('button').focus()})});
   yt.querySelector('button').onclick=window.ytOff;yt.addEventListener('click',e=>{if(e.target===yt)window.ytOff()})}
