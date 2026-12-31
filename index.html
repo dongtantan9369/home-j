@@ -3,13 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>담백한 부동산 분양 현장 | 조우석 팀장</title>
-<meta name="description" content="호반써밋 에디션 위례, 힐스테이트 송파더그리드, 디에이치 반포124, 광교레이크더힐, 송원프라자, 헤이리 오베르원. 현장을 골라 자료를 보고 상담을 신청하세요.">
-<meta property="og:title" content="담백한 부동산 분양 현장 | 조우석 팀장">
-<meta property="og:description" content="현장을 골라 위치와 평면을 보고 상담을 신청하세요.">
-<meta property="og:image" content="https://home-j.com/img/og.jpg">
+<title>담백한 부동산 | 조우석 팀장 분양 현장 안내</title>
+<meta name="description" content="담백한 부동산 조우석 팀장의 홈페이지입니다. 대표 현장 호반써밋 에디션 위례를 비롯해 송파더그리드, 반포124, 광교레이크더힐, 송원프라자, 헤이리 오베르원 자료를 보고 상담을 신청하세요.">
+<meta property="og:title" content="담백한 부동산 | 조우석 팀장 분양 현장 안내">
+<meta property="og:description" content="대표 현장 호반써밋 에디션 위례, 선착순 계약중">
+<meta property="og:image" content="https://home-j.com/img/og-edition.jpg">
 <meta property="og:url" content="https://home-j.com/">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="담백한 부동산">
+<link rel="canonical" href="https://home-j.com/">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://home-j.com/#site","url":"https://home-j.com/","name":"담백한 부동산","alternateName":["담백한부동산","담백한 부동산 조우석 팀장"],"inLanguage":"ko","publisher":{"@id":"https://home-j.com/#org"}},{"@type":"Organization","@id":"https://home-j.com/#org","name":"담백한 부동산","alternateName":"담백한부동산","url":"https://home-j.com/","logo":"https://home-j.com/img/jo.webp","telephone":"+82-10-2508-9369","founder":{"@type":"Person","name":"조우석","jobTitle":"팀장"},"sameAs":["https://www.youtube.com/@jb.j","https://www.instagram.com/dambaek_budongsan/","https://www.facebook.com/61597371279698","https://pf.kakao.com/_bxfzDX","https://blog.naver.com/team_leader_jo","https://cafe.naver.com/dambaekbudongsan","https://teamleader-jo.tistory.com"]}]}</script>
 <meta name="theme-color" content="#f4f1ea">
 <link rel="icon" href="img/jo.webp">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,13 +28,22 @@ a:focus-visible{outline:3px solid #cfae74;outline-offset:-5px}
 header{display:flex;align-items:center;gap:16px;padding:calc(20px + env(safe-area-inset-top)) 22px 20px}
 header img{width:72px;height:72px;border-radius:50%;flex:none}
 header p{color:var(--green);font-weight:600;font-size:15px}
-h1{font:700 23px/1.4 var(--serif);letter-spacing:-.02em;text-wrap:balance}
+h1{font:700 27px/1.35 var(--serif);letter-spacing:-.02em;text-wrap:balance}
 .sites{display:grid;gap:6px}
 .site{position:relative;height:min(52svh,400px);min-height:330px;overflow:hidden;background:#22303c;color:#fff}
-.site.big{height:min(62svh,500px)}
 .site>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 78%;transition:transform 1.4s var(--ease)}
 .site::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,rgba(8,18,26,.95) 0,rgba(8,18,26,.84) 36%,rgba(8,18,26,.5) 58%,rgba(8,18,26,0) 82%)}
-.site>img.ed{object-position:50% 45%}
+.star{height:calc(100svh - 176px);min-height:464px;max-height:820px}
+.star img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%;transition:transform 1.4s var(--ease)}
+.star .tag{display:inline-block;margin-bottom:12px;padding:5px 12px;background:#cfae74;color:var(--ink);font-size:15px;font-weight:700;border-radius:3px}
+.star .cap h2{font-size:38px;line-height:1.22}
+.star .cap p{font-size:18px}
+.star dl{display:flex;gap:26px;margin-top:16px}
+.star dt{font-size:14.5px;color:#cfd6da}
+.star dd{margin:0;font-size:20px;font-weight:700;white-space:nowrap}
+.star .cap small{margin-top:12px;font-size:13px}
+.go.gold{background:#cfae74}
+.others{padding:38px 22px 16px;font:700 23px/1.4 var(--serif);letter-spacing:-.02em}
 .cap{position:absolute;z-index:1;left:22px;right:22px;bottom:22px}
 .cap h2{font:700 27px/1.3 var(--serif);letter-spacing:-.02em}
 .cap p{margin-top:6px;font-size:16px;line-height:1.5;color:#e9ecee}
@@ -53,15 +65,21 @@ footer p+p{margin-top:6px}
 .bar a{flex:1;text-align:center;font-weight:700;font-size:18px;line-height:64px;white-space:nowrap}
 .bar a:first-child{flex:1.9;background:var(--green)}
 @media(prefers-reduced-motion:no-preference){
- .js .site>img{transform:scale(1.1)} .js .site.on>img{transform:none}
+ .js .site img{transform:scale(1.1)} .js .site.on img{transform:none}
  .js .cap{opacity:0;transform:translateY(22px);transition:opacity .9s .15s,transform .9s .15s var(--ease)} .js .site.on .cap{opacity:1;transform:none}
 }
-@media(min-width:760px){.sites{grid-template-columns:1fr 1fr}.site,.site.big{height:430px}.site.big{grid-column:span 2}.site>img.ed{object-position:50% 14%}}
-@media(min-width:1200px){.sites{grid-template-columns:repeat(4,1fr)}.site,.site.big{height:max(370px,calc((100svh - 206px)/2))}.site.big .cap h2{font-size:38px}}
+@media(min-width:760px){.sites{grid-template-columns:1fr 1fr}.sites .site{height:400px}
+ .star{height:calc(100svh - 196px);min-height:560px;max-height:900px}
+ .star img{object-position:50% 40%;object-fit:cover}
+ .star::after{background:linear-gradient(to right,rgba(8,18,26,.88) 0,rgba(8,18,26,.66) 32%,rgba(8,18,26,0) 62%)}
+ .star .cap{bottom:auto;top:50%;translate:0 -50%;left:44px}
+ .star .cap h2{font-size:clamp(44px,5vw,68px)} .star .cap p{font-size:20px} .star dd{font-size:24px} .star .go{min-height:54px;padding:0 24px;font-size:18px}}
+@media(min-width:1000px){.sites{grid-template-columns:repeat(3,1fr)}}
 @media(min-width:900px){
- header{padding:26px 44px;gap:22px} header img{width:84px;height:84px} h1{font-size:31px} header p{font-size:17px}
- .site:hover>img{transform:scale(1.05)}
- .go:hover{background:#cfae74;color:var(--ink)}
+ header{padding:26px 44px;gap:22px} header img{width:84px;height:84px} h1{font-size:36px} header p{font-size:17px}
+ .sites .site:hover>img{transform:scale(1.05)}
+ .others{padding:52px 44px 20px;font-size:28px}
+ .go:hover{background:#cfae74;color:var(--ink)} .go.gold:hover{background:var(--paper)}
  .more{padding:56px 44px 40px} footer{padding:0 44px 44px}
 }
 </style>
@@ -70,12 +88,19 @@ footer p+p{margin-top:6px}
 <script>document.documentElement.classList.add('js')</script>
 <header>
  <img src="img/jo.webp" alt="조우석 팀장" width="84" height="84">
- <div><p>담백한 부동산 조우석 팀장</p><h1>지금 안내하는 분양 현장입니다</h1></div>
+ <div><h1>담백한 부동산</h1><p>조우석 팀장이 안내하는 분양 현장</p></div>
 </header>
 <!-- 현장을 더할 때: 아래 <article class="site"> 한 덩어리를 복사해서 주소, 사진, 글만 바꾸면 됩니다. 단추가 하나면 class="go all", 여러 개면 "go" -->
-<main class="sites">
- <article class="site big">
-  <img src="img/edition.webp" alt="" class="ed"><div class="cap"><h2>호반써밋 에디션 위례</h2><p>위례신도시 48층 주거형 오피스텔<br>선착순 계약중</p><div class="gos"><a class="go all" href="https://edition-wirye.com/?from=home-j" aria-label="호반써밋 에디션 위례 현장 보기">현장 보기</a></div></div></article>
+<main>
+<article class="site star">
+ <picture><source media="(min-width:760px)" srcset="img/edition-wide.webp"><img src="img/edition.webp" alt="호반써밋 에디션 위례 조감도"></picture>
+ <div class="cap"><b class="tag">대표 현장</b><h2>호반써밋<br>에디션 위례</h2><p>위례신도시 48층 주거형 오피스텔<br>선착순 계약중</p>
+ <dl><div><dt>분양가</dt><dd>15억 860만원부터</dd></div><div><dt>계약하는 날</dt><dd>1,000만원</dd></div></dl>
+ <div class="gos"><a class="go gold" href="https://edition-wirye.com/?from=home-j">에디션 위례 자세히 보기</a><a class="go ln" href="https://edition-wirye.com/window-first/?from=home-j">내 집 창밖 3D</a></div>
+ <small>CG 조감도이며 실제와 다를 수 있습니다.</small></div>
+</article>
+<h2 class="others">다른 분양 현장</h2>
+<div class="sites">
  <article class="site">
   <img src="img/songpagrid.webp" alt=""><div class="cap"><h2>힐스테이트<br>송파더그리드</h2><p>복정역 생활권 주거형 오피스텔<br>전용 34~119㎡, 1,393실</p><div class="gos"><a class="go all" href="https://songpagrid.home-j.com/?from=home-j" aria-label="힐스테이트 송파더그리드 현장 보기">현장 보기</a></div></div></article>
  <article class="site">
@@ -88,6 +113,7 @@ footer p+p{margin-top:6px}
   <img src="img/songwon.webp" alt="" style="object-position:50% 40%"><div class="cap"><h2>북위례<br>송원프라자</h2><p>에디션 위례 길 건너 새 상가<br>지하 3층~지상 7층, 58실</p><div class="gos"><a class="go" href="sangga/?from=home-j">상가 자료 보기</a><a class="go ln" href="sms:01025089369">문자 문의</a></div></div></article>
  <article class="site">
   <img src="img/auversone.webp" alt="" style="object-position:50% 0"><div class="cap"><h2>헤이리 오베르원</h2><p>파주 탄현 협동조합형 민간임대 아파트<br>전용 59㎡·74㎡, 1,122세대(계획)</p><small>조합원 모집 중, 사업계획승인 전</small><div class="gos"><a class="go all" href="auversone/?from=home-j" aria-label="헤이리 오베르원 현장 보기">현장 보기</a></div></div></article>
+</div>
 </main>
 <section class="sk" id="sosik" style="--sk-bg:#1d2b3a;--sk-acc:#cfae74;--sk-acc-ink:#1d2b3a" data-page="home-j 첫화면" data-key="전체" data-label="첫화면" data-opts="아파트·오피스텔,상가,지역 상관없이 좋은 물건" data-title="좋은 물건이 나오면 먼저 알려 드릴게요" data-sub="새 분양 현장, 조건 좋은 잔여 호실, 상가 소식을 문자로 먼저 보내 드려요. 관심 있는 쪽을 눌러 주세요."></section>
 <section class="more">
